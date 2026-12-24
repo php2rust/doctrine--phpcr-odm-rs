@@ -20,6 +20,7 @@ mod fix_phpcr1_test;
 mod flush_test;
 mod folder_file_test;
 mod hierarchy;
+mod lazy_object_test;
 mod mapping;
 mod mixin_test;
 mod move_by_assignment_test;
