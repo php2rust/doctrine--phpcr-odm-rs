@@ -8,6 +8,7 @@ use std::ops::Deref;
 use std::sync::Arc;
 
 use php2rs_compatibility_tools::value::{Key, Object, PhpArray, Thrown, Value};
+use php2rs_doctrine_dbal::{Connection, DriverManager};
 use php2rs_doctrine_event_manager::{EventArgs, EventListener, ListenerError};
 use php2rs_doctrine_persistence::ObjectManager;
 use php2rs_doctrine_persistence::event::{LifecycleEventArgs, ManagerEventArgs};
@@ -33,7 +34,6 @@ use php2rs_phpcr_phpcr::{
     CredentialsInterface, Filter, NodeInterface, RepositoryFactoryInterface, SessionInterface,
     SimpleCredentials,
 };
-use php2rust_doctrine_dbal::{Connection, DriverManager};
 
 use super::assertions::object;
 use super::php::{entries, text, texts};
