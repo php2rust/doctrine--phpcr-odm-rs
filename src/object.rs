@@ -453,6 +453,11 @@ impl PhpObject for DocumentObject {
         array
     }
 
+    /// Loads a proxy, as PHP does before a property is read or written.
+    fn initialize_lazy(&self) -> Result<(), Thrown> {
+        self.initialize()
+    }
+
     /// `$document->$name` from outside the class: only a public property,
     /// and a proxy loads first.
     fn try_property(&self, name: &[u8]) -> Result<Option<Value>, Thrown> {
