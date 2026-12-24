@@ -1,163 +1,163 @@
 # doctrine/phpcr-odm at db00e550b5e24a3c8290f4e28f618886e797d203: upstream file	classes	code lines	status	rust files
-.php-cs-fixer.dist.php	-	14	pending	
-.phpstan/classes/DialogHelper.php	DialogHelper	269	pending	
-benchmarks/PersistBench.php	PersistBench	67	pending	
-benchmarks/bootstrap.php	-	16	pending	
-bin/phpcrodm.php	-	73	pending	
-lib/Doctrine/ODM/PHPCR/ChildrenCollection.php	ChildrenCollection	150	pending	
-lib/Doctrine/ODM/PHPCR/Configuration.php	Configuration	138	pending	
-lib/Doctrine/ODM/PHPCR/Decorator/DocumentManagerDecorator.php	DocumentManagerDecorator	200	pending	
-lib/Doctrine/ODM/PHPCR/Document/AbstractFile.php	AbstractFile	59	pending	
-lib/Doctrine/ODM/PHPCR/Document/File.php	File	67	pending	
-lib/Doctrine/ODM/PHPCR/Document/Folder.php	Folder	31	pending	
-lib/Doctrine/ODM/PHPCR/Document/Generic.php	Generic	91	pending	
-lib/Doctrine/ODM/PHPCR/Document/Resource.php	Resource	104	pending	
-lib/Doctrine/ODM/PHPCR/DocumentClassMapper.php	DocumentClassMapper	60	pending	
-lib/Doctrine/ODM/PHPCR/DocumentClassMapperInterface.php	DocumentClassMapperInterface	9	pending	
-lib/Doctrine/ODM/PHPCR/DocumentManager.php	DocumentManager	428	pending	
-lib/Doctrine/ODM/PHPCR/DocumentManagerInterface.php	DocumentManagerInterface	63	pending	
-lib/Doctrine/ODM/PHPCR/DocumentRepository.php	DocumentRepository	148	pending	
-lib/Doctrine/ODM/PHPCR/Event.php	Event	43	pending	
-lib/Doctrine/ODM/PHPCR/Event/ListenersInvoker.php	ListenersInvoker	38	pending	
-lib/Doctrine/ODM/PHPCR/Event/MoveEventArgs.php	MoveEventArgs	22	pending	
-lib/Doctrine/ODM/PHPCR/Event/PreUpdateEventArgs.php	PreUpdateEventArgs	20	pending	
-lib/Doctrine/ODM/PHPCR/Exception/BadMethodCallException.php	BadMethodCallException	5	pending	
-lib/Doctrine/ODM/PHPCR/Exception/CascadeException.php	CascadeException	12	pending	
-lib/Doctrine/ODM/PHPCR/Exception/ClassMismatchException.php	ClassMismatchException	13	pending	
-lib/Doctrine/ODM/PHPCR/Exception/InvalidArgumentException.php	InvalidArgumentException	5	pending	
-lib/Doctrine/ODM/PHPCR/Exception/OutOfBoundsException.php	OutOfBoundsException	5	pending	
-lib/Doctrine/ODM/PHPCR/Exception/RuntimeException.php	RuntimeException	14	pending	
-lib/Doctrine/ODM/PHPCR/HierarchyInterface.php	HierarchyInterface	6	pending	
-lib/Doctrine/ODM/PHPCR/Id/AssignedIdGenerator.php	AssignedIdGenerator	13	pending	
-lib/Doctrine/ODM/PHPCR/Id/AutoIdGenerator.php	AutoIdGenerator	34	pending	
-lib/Doctrine/ODM/PHPCR/Id/IdException.php	IdException	74	pending	
-lib/Doctrine/ODM/PHPCR/Id/IdGenerator.php	IdGenerator	28	pending	
-lib/Doctrine/ODM/PHPCR/Id/ParentIdGenerator.php	ParentIdGenerator	43	pending	
-lib/Doctrine/ODM/PHPCR/Id/RepositoryIdGenerator.php	RepositoryIdGenerator	22	pending	
-lib/Doctrine/ODM/PHPCR/Id/RepositoryIdInterface.php	RepositoryIdInterface	5	pending	
-lib/Doctrine/ODM/PHPCR/ImmutableReferrersCollection.php	ImmutableReferrersCollection	37	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Child.php	Child	13	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Children.php	Children	17	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Depth.php	Depth	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Document.php	Document	23	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Field.php	Field	15	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Id.php	Id	12	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Locale.php	Locale	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/MappedSuperclass.php	MappedSuperclass	5	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/MixedReferrers.php	MixedReferrers	10	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Node.php	Node	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Nodename.php	Nodename	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ParentDocument.php	ParentDocument	12	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostLoad.php	PostLoad	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostPersist.php	PostPersist	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostRemove.php	PostRemove	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostUpdate.php	PostUpdate	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PrePersist.php	PrePersist	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PreRemove.php	PreRemove	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PreUpdate.php	PreUpdate	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Reference.php	Reference	14	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ReferenceMany.php	ReferenceMany	5	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ReferenceOne.php	ReferenceOne	5	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Referrers.php	Referrers	14	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Uuid.php	Uuid	14	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/VersionCreated.php	VersionCreated	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Attributes/VersionName.php	VersionName	6	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/ClassMetadata.php	ClassMetadata	1011	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/ClassMetadataFactory.php	ClassMetadataFactory	164	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Driver/AttributeDriver.php	AttributeDriver	186	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Driver/AttributeReader.php	AttributeReader	33	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Driver/BuiltinDocumentsDriver.php	BuiltinDocumentsDriver	37	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Driver/XmlDriver.php	XmlDriver	261	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/Driver/YamlDriver.php	YamlDriver	246	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/MappingAttribute.php	MappingAttribute	4	pending	
-lib/Doctrine/ODM/PHPCR/Mapping/MappingException.php	MappingException	105	pending	
-lib/Doctrine/ODM/PHPCR/NodeTypeRegistrator.php	NodeTypeRegistrator	25	pending	
-lib/Doctrine/ODM/PHPCR/PHPCRException.php	PHPCRException	63	pending	
-lib/Doctrine/ODM/PHPCR/PHPCRExceptionInterface.php	PHPCRExceptionInterface	4	pending	
-lib/Doctrine/ODM/PHPCR/PersistentCollection.php	PersistentCollection	233	pending	
-lib/Doctrine/ODM/PHPCR/Proxy/ProxyFactory.php	ProxyFactory	125	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/AbstractLeafNode.php	AbstractLeafNode	39	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/AbstractNode.php	AbstractNode	192	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintAndx.php	ConstraintAndx	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintChild.php	ConstraintChild	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintComparison.php	ConstraintComparison	25	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintDescendant.php	ConstraintDescendant	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFactory.php	ConstraintFactory	96	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFieldIsset.php	ConstraintFieldIsset	25	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFullTextSearch.php	ConstraintFullTextSearch	31	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintNot.php	ConstraintNot	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintOrx.php	ConstraintOrx	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintSame.php	ConstraintSame	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterBase.php	ConverterBase	385	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterInterface.php	ConverterInterface	6	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterPhpcr.php	ConverterPhpcr	229	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/Field.php	Field	25	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/From.php	From	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicFactory.php	OperandDynamicFactory	42	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicField.php	OperandDynamicField	25	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicFullTextSearchScore.php	OperandDynamicFullTextSearchScore	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLength.php	OperandDynamicLength	25	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLocalName.php	OperandDynamicLocalName	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLowerCase.php	OperandDynamicLowerCase	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicName.php	OperandDynamicName	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicUpperCase.php	OperandDynamicUpperCase	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandFactory.php	OperandFactory	12	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticFactory.php	OperandStaticFactory	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticLiteral.php	OperandStaticLiteral	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticParameter.php	OperandStaticParameter	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OrderBy.php	OrderBy	23	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/OrderByAdd.php	OrderByAdd	4	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/Ordering.php	Ordering	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/QueryBuilder.php	QueryBuilder	152	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/Select.php	Select	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SelectAdd.php	SelectAdd	4	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceDocument.php	SourceDocument	31	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceFactory.php	SourceFactory	36	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoin.php	SourceJoin	38	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionChildDocument.php	SourceJoinConditionChildDocument	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionDescendant.php	SourceJoinConditionDescendant	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionEqui.php	SourceJoinConditionEqui	38	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionFactory.php	SourceJoinConditionFactory	47	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionSameDocument.php	SourceJoinConditionSameDocument	30	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinLeft.php	SourceJoinLeft	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinRight.php	SourceJoinRight	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/Where.php	Where	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/WhereAnd.php	WhereAnd	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Builder/WhereOr.php	WhereOr	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Expression/Comparison.php	Comparison	5	pending	
-lib/Doctrine/ODM/PHPCR/Query/Expression/Descendant.php	Descendant	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Expression/NodeLocalName.php	NodeLocalName	14	pending	
-lib/Doctrine/ODM/PHPCR/Query/Expression/SameNode.php	SameNode	18	pending	
-lib/Doctrine/ODM/PHPCR/Query/Expression/TextSearch.php	TextSearch	24	pending	
-lib/Doctrine/ODM/PHPCR/Query/NoResultException.php	NoResultException	8	pending	
-lib/Doctrine/ODM/PHPCR/Query/Query.php	Query	149	pending	
-lib/Doctrine/ODM/PHPCR/Query/QueryException.php	QueryException	17	pending	
-lib/Doctrine/ODM/PHPCR/ReferenceManyCollection.php	ReferenceManyCollection	119	pending	
-lib/Doctrine/ODM/PHPCR/ReferrersCollection.php	ReferrersCollection	103	pending	
-lib/Doctrine/ODM/PHPCR/Repository/DefaultRepositoryFactory.php	DefaultRepositoryFactory	27	pending	
-lib/Doctrine/ODM/PHPCR/Repository/RepositoryFactory.php	RepositoryFactory	7	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DocumentConvertTranslationCommand.php	DocumentConvertTranslationCommand	133	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DocumentMigrateClassCommand.php	DocumentMigrateClassCommand	58	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DumpQueryBuilderReferenceCommand.php	DumpQueryBuilderReferenceCommand	349	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/GenerateProxiesCommand.php	GenerateProxiesCommand	75	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/InfoDoctrineCommand.php	InfoDoctrineCommand	62	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/RegisterSystemNodeTypesCommand.php	RegisterSystemNodeTypesCommand	36	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Command/VerifyUniqueNodeTypesMappingCommand.php	VerifyUniqueNodeTypesMappingCommand	42	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/Helper/DocumentManagerHelper.php	DocumentManagerHelper	24	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Console/MetadataFilter.php	MetadataFilter	39	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Helper/PrefetchHelper.php	PrefetchHelper	77	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Helper/TranslationConverter.php	TranslationConverter	155	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Helper/UniqueNodeTypeHelper.php	UniqueNodeTypeHelper	29	pending	
-lib/Doctrine/ODM/PHPCR/Tools/Test/QueryBuilderTester.php	QueryBuilderTester	90	pending	
-lib/Doctrine/ODM/PHPCR/Translation/LocaleChooser/LocaleChooser.php	LocaleChooser	74	pending	
-lib/Doctrine/ODM/PHPCR/Translation/LocaleChooser/LocaleChooserInterface.php	LocaleChooserInterface	14	pending	
-lib/Doctrine/ODM/PHPCR/Translation/MissingTranslationException.php	MissingTranslationException	5	pending	
-lib/Doctrine/ODM/PHPCR/Translation/Translation.php	Translation	6	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/AbstractTranslationStrategy.php	AbstractTranslationStrategy	28	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/AttributeTranslationStrategy.php	AttributeTranslationStrategy	134	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/ChildTranslationStrategy.php	ChildTranslationStrategy	113	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/NonTranslatedStrategy.php	NonTranslatedStrategy	63	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/TranslationNodesWarmer.php	TranslationNodesWarmer	7	pending	
-lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/TranslationStrategyInterface.php	TranslationStrategyInterface	22	pending	
-lib/Doctrine/ODM/PHPCR/UnitOfWork.php	UnitOfWork	2649	pending	
-lib/Doctrine/ODM/PHPCR/Version.php	Version	5	pending	
+.php-cs-fixer.dist.php	-	14	n/a: the configuration of the PHP code formatter	
+.phpstan/classes/DialogHelper.php	DialogHelper	269	n/a: a stub of an old Symfony class for PHPStan only	
+benchmarks/PersistBench.php	PersistBench	67	n/a: a benchmark, not a part of the library	
+benchmarks/bootstrap.php	-	16	n/a: the start of the benchmark	
+bin/phpcrodm.php	-	73	ported	src/tools/console/mod.rs
+lib/Doctrine/ODM/PHPCR/ChildrenCollection.php	ChildrenCollection	150	ported	src/children_collection.rs
+lib/Doctrine/ODM/PHPCR/Configuration.php	Configuration	138	ported	src/configuration.rs
+lib/Doctrine/ODM/PHPCR/Decorator/DocumentManagerDecorator.php	DocumentManagerDecorator	200	ported	src/decorator/document_manager_decorator.rs
+lib/Doctrine/ODM/PHPCR/Document/AbstractFile.php	AbstractFile	59	ported	src/document/abstract_file.rs
+lib/Doctrine/ODM/PHPCR/Document/File.php	File	67	ported	src/document/file.rs
+lib/Doctrine/ODM/PHPCR/Document/Folder.php	Folder	31	ported	src/document/folder.rs
+lib/Doctrine/ODM/PHPCR/Document/Generic.php	Generic	91	ported	src/document/generic.rs
+lib/Doctrine/ODM/PHPCR/Document/Resource.php	Resource	104	ported	src/document/resource.rs
+lib/Doctrine/ODM/PHPCR/DocumentClassMapper.php	DocumentClassMapper	60	ported	src/document_class_mapper.rs
+lib/Doctrine/ODM/PHPCR/DocumentClassMapperInterface.php	DocumentClassMapperInterface	9	ported	src/document_class_mapper_interface.rs
+lib/Doctrine/ODM/PHPCR/DocumentManager.php	DocumentManager	428	ported	src/document_manager.rs
+lib/Doctrine/ODM/PHPCR/DocumentManagerInterface.php	DocumentManagerInterface	63	ported	src/document_manager_interface.rs
+lib/Doctrine/ODM/PHPCR/DocumentRepository.php	DocumentRepository	148	ported	src/document_repository.rs
+lib/Doctrine/ODM/PHPCR/Event.php	Event	43	ported	src/event/mod.rs
+lib/Doctrine/ODM/PHPCR/Event/ListenersInvoker.php	ListenersInvoker	38	ported	src/event/listeners_invoker.rs
+lib/Doctrine/ODM/PHPCR/Event/MoveEventArgs.php	MoveEventArgs	22	ported	src/event/move_event_args.rs
+lib/Doctrine/ODM/PHPCR/Event/PreUpdateEventArgs.php	PreUpdateEventArgs	20	ported	src/event/pre_update_event_args.rs
+lib/Doctrine/ODM/PHPCR/Exception/BadMethodCallException.php	BadMethodCallException	5	ported	src/exception/bad_method_call_exception.rs
+lib/Doctrine/ODM/PHPCR/Exception/CascadeException.php	CascadeException	12	ported	src/exception/cascade_exception.rs
+lib/Doctrine/ODM/PHPCR/Exception/ClassMismatchException.php	ClassMismatchException	13	ported	src/exception/class_mismatch_exception.rs
+lib/Doctrine/ODM/PHPCR/Exception/InvalidArgumentException.php	InvalidArgumentException	5	ported	src/exception/invalid_argument_exception.rs
+lib/Doctrine/ODM/PHPCR/Exception/OutOfBoundsException.php	OutOfBoundsException	5	ported	src/exception/out_of_bounds_exception.rs
+lib/Doctrine/ODM/PHPCR/Exception/RuntimeException.php	RuntimeException	14	ported	src/exception/runtime_exception.rs
+lib/Doctrine/ODM/PHPCR/HierarchyInterface.php	HierarchyInterface	6	ported	src/hierarchy_interface.rs
+lib/Doctrine/ODM/PHPCR/Id/AssignedIdGenerator.php	AssignedIdGenerator	13	ported	src/id/assigned_id_generator.rs
+lib/Doctrine/ODM/PHPCR/Id/AutoIdGenerator.php	AutoIdGenerator	34	ported	src/id/auto_id_generator.rs
+lib/Doctrine/ODM/PHPCR/Id/IdException.php	IdException	74	ported	src/id/id_exception.rs
+lib/Doctrine/ODM/PHPCR/Id/IdGenerator.php	IdGenerator	28	ported	src/id/mod.rs
+lib/Doctrine/ODM/PHPCR/Id/ParentIdGenerator.php	ParentIdGenerator	43	ported	src/id/parent_id_generator.rs
+lib/Doctrine/ODM/PHPCR/Id/RepositoryIdGenerator.php	RepositoryIdGenerator	22	ported	src/id/repository_id_generator.rs
+lib/Doctrine/ODM/PHPCR/Id/RepositoryIdInterface.php	RepositoryIdInterface	5	ported	src/id/repository_id_interface.rs
+lib/Doctrine/ODM/PHPCR/ImmutableReferrersCollection.php	ImmutableReferrersCollection	37	ported	src/immutable_referrers_collection.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Child.php	Child	13	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Children.php	Children	17	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Depth.php	Depth	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Document.php	Document	23	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Field.php	Field	15	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Id.php	Id	12	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Locale.php	Locale	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/MappedSuperclass.php	MappedSuperclass	5	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/MixedReferrers.php	MixedReferrers	10	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Node.php	Node	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Nodename.php	Nodename	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ParentDocument.php	ParentDocument	12	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostLoad.php	PostLoad	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostPersist.php	PostPersist	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostRemove.php	PostRemove	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PostUpdate.php	PostUpdate	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PrePersist.php	PrePersist	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PreRemove.php	PreRemove	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/PreUpdate.php	PreUpdate	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Reference.php	Reference	14	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ReferenceMany.php	ReferenceMany	5	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/ReferenceOne.php	ReferenceOne	5	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Referrers.php	Referrers	14	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/Uuid.php	Uuid	14	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/VersionCreated.php	VersionCreated	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Attributes/VersionName.php	VersionName	6	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/ClassMetadata.php	ClassMetadata	1011	ported	src/mapping/class_metadata.rs
+lib/Doctrine/ODM/PHPCR/Mapping/ClassMetadataFactory.php	ClassMetadataFactory	164	ported	src/mapping/class_metadata_factory.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Driver/AttributeDriver.php	AttributeDriver	186	ported	src/mapping/driver/attribute_driver.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Driver/AttributeReader.php	AttributeReader	33	ported	src/mapping/driver/attribute_reader.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Driver/BuiltinDocumentsDriver.php	BuiltinDocumentsDriver	37	ported	src/mapping/driver/builtin_documents_driver.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Driver/XmlDriver.php	XmlDriver	261	ported	src/mapping/driver/xml_driver.rs
+lib/Doctrine/ODM/PHPCR/Mapping/Driver/YamlDriver.php	YamlDriver	246	ported	src/mapping/driver/yaml_driver.rs
+lib/Doctrine/ODM/PHPCR/Mapping/MappingAttribute.php	MappingAttribute	4	ported	src/mapping/attributes.rs
+lib/Doctrine/ODM/PHPCR/Mapping/MappingException.php	MappingException	105	ported	src/mapping/mapping_exception.rs
+lib/Doctrine/ODM/PHPCR/NodeTypeRegistrator.php	NodeTypeRegistrator	25	ported	src/node_type_registrator.rs
+lib/Doctrine/ODM/PHPCR/PHPCRException.php	PHPCRException	63	ported	src/phpcr_exception.rs
+lib/Doctrine/ODM/PHPCR/PHPCRExceptionInterface.php	PHPCRExceptionInterface	4	ported	src/phpcr_exception_interface.rs
+lib/Doctrine/ODM/PHPCR/PersistentCollection.php	PersistentCollection	233	ported	src/persistent_collection.rs
+lib/Doctrine/ODM/PHPCR/Proxy/ProxyFactory.php	ProxyFactory	125	ported	src/proxy/proxy_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/AbstractLeafNode.php	AbstractLeafNode	39	ported	src/query/builder/abstract_leaf_node.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/AbstractNode.php	AbstractNode	192	ported	src/query/builder/abstract_node.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintAndx.php	ConstraintAndx	14	ported	src/query/builder/constraint_andx.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintChild.php	ConstraintChild	24	ported	src/query/builder/constraint_child.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintComparison.php	ConstraintComparison	25	ported	src/query/builder/constraint_comparison.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintDescendant.php	ConstraintDescendant	24	ported	src/query/builder/constraint_descendant.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFactory.php	ConstraintFactory	96	ported	src/query/builder/constraint_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFieldIsset.php	ConstraintFieldIsset	25	ported	src/query/builder/constraint_field_isset.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintFullTextSearch.php	ConstraintFullTextSearch	31	ported	src/query/builder/constraint_full_text_search.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintNot.php	ConstraintNot	14	ported	src/query/builder/constraint_not.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintOrx.php	ConstraintOrx	14	ported	src/query/builder/constraint_orx.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConstraintSame.php	ConstraintSame	24	ported	src/query/builder/constraint_same.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterBase.php	ConverterBase	385	ported	src/query/builder/converter_base.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterInterface.php	ConverterInterface	6	ported	src/query/builder/converter_interface.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/ConverterPhpcr.php	ConverterPhpcr	229	ported	src/query/builder/converter_phpcr.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/Field.php	Field	25	ported	src/query/builder/field.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/From.php	From	14	ported	src/query/builder/from.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicFactory.php	OperandDynamicFactory	42	ported	src/query/builder/operand_dynamic_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicField.php	OperandDynamicField	25	ported	src/query/builder/operand_dynamic_field.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicFullTextSearchScore.php	OperandDynamicFullTextSearchScore	18	ported	src/query/builder/operand_dynamic_full_text_search_score.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLength.php	OperandDynamicLength	25	ported	src/query/builder/operand_dynamic_length.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLocalName.php	OperandDynamicLocalName	18	ported	src/query/builder/operand_dynamic_local_name.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicLowerCase.php	OperandDynamicLowerCase	14	ported	src/query/builder/operand_dynamic_lower_case.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicName.php	OperandDynamicName	18	ported	src/query/builder/operand_dynamic_name.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandDynamicUpperCase.php	OperandDynamicUpperCase	14	ported	src/query/builder/operand_dynamic_upper_case.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandFactory.php	OperandFactory	12	ported	src/query/builder/operand_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticFactory.php	OperandStaticFactory	14	ported	src/query/builder/operand_static_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticLiteral.php	OperandStaticLiteral	18	ported	src/query/builder/operand_static_literal.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OperandStaticParameter.php	OperandStaticParameter	18	ported	src/query/builder/operand_static_parameter.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OrderBy.php	OrderBy	23	ported	src/query/builder/order_by.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/OrderByAdd.php	OrderByAdd	4	ported	src/query/builder/order_by_add.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/Ordering.php	Ordering	24	ported	src/query/builder/ordering.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/QueryBuilder.php	QueryBuilder	152	ported	src/query/builder/query_builder.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/Select.php	Select	18	ported	src/query/builder/select.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SelectAdd.php	SelectAdd	4	ported	src/query/builder/select_add.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceDocument.php	SourceDocument	31	ported	src/query/builder/source_document.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceFactory.php	SourceFactory	36	ported	src/query/builder/source_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoin.php	SourceJoin	38	ported	src/query/builder/source_join.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionChildDocument.php	SourceJoinConditionChildDocument	24	ported	src/query/builder/source_join_condition_child_document.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionDescendant.php	SourceJoinConditionDescendant	24	ported	src/query/builder/source_join_condition_descendant.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionEqui.php	SourceJoinConditionEqui	38	ported	src/query/builder/source_join_condition_equi.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionFactory.php	SourceJoinConditionFactory	47	ported	src/query/builder/source_join_condition_factory.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinConditionSameDocument.php	SourceJoinConditionSameDocument	30	ported	src/query/builder/source_join_condition_same_document.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinLeft.php	SourceJoinLeft	8	ported	src/query/builder/source_join_left.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/SourceJoinRight.php	SourceJoinRight	8	ported	src/query/builder/source_join_right.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/Where.php	Where	8	ported	src/query/builder/where.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/WhereAnd.php	WhereAnd	8	ported	src/query/builder/where_and.rs
+lib/Doctrine/ODM/PHPCR/Query/Builder/WhereOr.php	WhereOr	8	ported	src/query/builder/where_or.rs
+lib/Doctrine/ODM/PHPCR/Query/Expression/Comparison.php	Comparison	5	ported	src/query/expression/comparison.rs
+lib/Doctrine/ODM/PHPCR/Query/Expression/Descendant.php	Descendant	18	ported	src/query/expression/descendant.rs
+lib/Doctrine/ODM/PHPCR/Query/Expression/NodeLocalName.php	NodeLocalName	14	n/a: no object of it can exist: its constructor gives null to a parameter of type string, which is always a TypeError	
+lib/Doctrine/ODM/PHPCR/Query/Expression/SameNode.php	SameNode	18	ported	src/query/expression/same_node.rs
+lib/Doctrine/ODM/PHPCR/Query/Expression/TextSearch.php	TextSearch	24	ported	src/query/expression/text_search.rs
+lib/Doctrine/ODM/PHPCR/Query/NoResultException.php	NoResultException	8	ported	src/query/no_result_exception.rs
+lib/Doctrine/ODM/PHPCR/Query/Query.php	Query	149	ported	src/query/query.rs
+lib/Doctrine/ODM/PHPCR/Query/QueryException.php	QueryException	17	ported	src/query/query_exception.rs
+lib/Doctrine/ODM/PHPCR/ReferenceManyCollection.php	ReferenceManyCollection	119	ported	src/reference_many_collection.rs
+lib/Doctrine/ODM/PHPCR/ReferrersCollection.php	ReferrersCollection	103	ported	src/referrers_collection.rs
+lib/Doctrine/ODM/PHPCR/Repository/DefaultRepositoryFactory.php	DefaultRepositoryFactory	27	ported	src/repository/default_repository_factory.rs
+lib/Doctrine/ODM/PHPCR/Repository/RepositoryFactory.php	RepositoryFactory	7	ported	src/repository/mod.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DocumentConvertTranslationCommand.php	DocumentConvertTranslationCommand	133	ported	src/tools/console/command/document_convert_translation_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DocumentMigrateClassCommand.php	DocumentMigrateClassCommand	58	ported	src/tools/console/command/document_migrate_class_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/DumpQueryBuilderReferenceCommand.php	DumpQueryBuilderReferenceCommand	349	ported	src/tools/console/command/dump_query_builder_reference_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/GenerateProxiesCommand.php	GenerateProxiesCommand	75	ported	src/tools/console/command/generate_proxies_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/InfoDoctrineCommand.php	InfoDoctrineCommand	62	ported	src/tools/console/command/info_doctrine_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/RegisterSystemNodeTypesCommand.php	RegisterSystemNodeTypesCommand	36	ported	src/tools/console/command/register_system_node_types_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Command/VerifyUniqueNodeTypesMappingCommand.php	VerifyUniqueNodeTypesMappingCommand	42	ported	src/tools/console/command/verify_unique_node_types_mapping_command.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/Helper/DocumentManagerHelper.php	DocumentManagerHelper	24	ported	src/tools/console/helper/document_manager_helper.rs
+lib/Doctrine/ODM/PHPCR/Tools/Console/MetadataFilter.php	MetadataFilter	39	ported	src/tools/console/metadata_filter.rs
+lib/Doctrine/ODM/PHPCR/Tools/Helper/PrefetchHelper.php	PrefetchHelper	77	ported	src/tools/helper/prefetch_helper.rs
+lib/Doctrine/ODM/PHPCR/Tools/Helper/TranslationConverter.php	TranslationConverter	155	ported	src/tools/helper/translation_converter.rs
+lib/Doctrine/ODM/PHPCR/Tools/Helper/UniqueNodeTypeHelper.php	UniqueNodeTypeHelper	29	ported	src/tools/helper/unique_node_type_helper.rs
+lib/Doctrine/ODM/PHPCR/Tools/Test/QueryBuilderTester.php	QueryBuilderTester	90	ported	src/tools/test/query_builder_tester.rs
+lib/Doctrine/ODM/PHPCR/Translation/LocaleChooser/LocaleChooser.php	LocaleChooser	74	ported	src/translation/locale_chooser/locale_chooser.rs
+lib/Doctrine/ODM/PHPCR/Translation/LocaleChooser/LocaleChooserInterface.php	LocaleChooserInterface	14	ported	src/translation/locale_chooser/mod.rs
+lib/Doctrine/ODM/PHPCR/Translation/MissingTranslationException.php	MissingTranslationException	5	ported	src/translation/missing_translation_exception.rs
+lib/Doctrine/ODM/PHPCR/Translation/Translation.php	Translation	6	ported	src/translation/mod.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/AbstractTranslationStrategy.php	AbstractTranslationStrategy	28	ported	src/translation/translation_strategy/abstract_translation_strategy.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/AttributeTranslationStrategy.php	AttributeTranslationStrategy	134	ported	src/translation/translation_strategy/attribute_translation_strategy.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/ChildTranslationStrategy.php	ChildTranslationStrategy	113	ported	src/translation/translation_strategy/child_translation_strategy.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/NonTranslatedStrategy.php	NonTranslatedStrategy	63	ported	src/translation/translation_strategy/non_translated_strategy.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/TranslationNodesWarmer.php	TranslationNodesWarmer	7	ported	src/translation/translation_strategy/translation_nodes_warmer.rs
+lib/Doctrine/ODM/PHPCR/Translation/TranslationStrategy/TranslationStrategyInterface.php	TranslationStrategyInterface	22	ported	src/translation/translation_strategy/mod.rs
+lib/Doctrine/ODM/PHPCR/UnitOfWork.php	UnitOfWork	2649	ported	src/unit_of_work/change_sets.rs src/unit_of_work/commit.rs src/unit_of_work/load.rs src/unit_of_work/merge.rs src/unit_of_work/mod.rs src/unit_of_work/translations.rs src/unit_of_work/versions.rs
+lib/Doctrine/ODM/PHPCR/Version.php	Version	5	ported	src/version.rs

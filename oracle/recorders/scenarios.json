@@ -1,0 +1,225 @@
+{
+"fields and nulls": [
+  ["new", "a", "CMS\\CmsArticle", {"id": "/functional/a", "topic": "Tópico", "text": "Text"}],
+  ["state", "$a"], ["persist", "$a"], ["state", "$a"], ["contains", "$a"], ["flush"], ["state", "$a"], ["dump"],
+  ["set", "$a", "text", "New text"], ["flush"], ["dump"],
+  ["flush"],
+  ["set", "$a", "text", 12], ["set", "$a", "topic", "again"], ["flush"], ["clear"], ["find", "b", "CMS\\CmsArticle", "/functional/a"],
+  ["get", "$b", "text"], ["get", "$b", "topic"], ["get", "$b", "persons"], ["get", "$b", "user"],
+  ["remove", "$b"], ["state", "$b"], ["contains", "$b"], ["flush"], ["contains", "$b"], ["find", "c", "CMS\\CmsArticle", "/functional/a"], ["dump"]
+],
+"an update without a required field": [
+  ["new", "a", "CMS\\CmsArticle", {"id": "/functional/a", "topic": "1", "text": "2"}], ["persist", "$a"], ["flush"],
+  ["set", "$a", "topic", null], ["flush"], ["contains", "$a"], ["flush"], ["remove", "$a"]
+],
+"nullable fields": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1", "username": "x"}], ["persist", "$a"], ["flush"],
+  ["set", "$a", "username", null], ["flush"], ["dump"], ["clear"], ["find", "b", null, "/functional/a"], ["get", "$b", "username"]
+],
+"a relative id": [
+  ["new", "c", "CMS\\CmsArticle", {"id": "relative", "topic": "x", "text": "x"}], ["persist", "$c"], ["flush"]
+],
+"errors of persist": [
+  ["new", "a", "CMS\\CmsArticle", {"topic": "No id"}], ["persist", "$a"], ["flush"],
+  ["new", "b", "CMS\\CmsArticle", {"id": "/missing/parent/b", "topic": "x", "text": "x"}], ["persist", "$b"], ["flush"]
+],
+"required fields": [
+  ["new", "a", "CMS\\CmsArticle", {"id": "/functional/a", "topic": "only"}], ["persist", "$a"], ["flush"], ["dump"]
+],
+"the same id": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["new", "b", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "2"}],
+  ["persist", "$a"], ["persist", "$b"], ["flush"], ["clear"],
+  ["new", "c", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "3"}], ["persist", "$c"], ["flush"], ["dump"]
+],
+"detached documents": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["persist", "$a"], ["flush"],
+  ["detach", "$a"], ["contains", "$a"], ["state", "$a"], ["set", "$a", "message", "2"], ["flush"], ["dump"],
+  ["persist", "$a"], ["flush"], ["remove", "$a"], ["refresh", "$a"], ["move", "$a", "/functional/b"],
+  ["new", "n", "CMS\\CmsAuditItem", {"id": "/functional/n", "message": "1"}], ["remove", "$n"], ["refresh", "$n"], ["detach", "$n"], ["move", "$n", "/functional/m"]
+],
+"refresh": [
+  ["new", "u", "CMS\\CmsUser", {"username": "jon", "name": "Jon"}], ["persist", "$u"], ["flush"],
+  ["set", "$u", "name", "changed"], ["refresh", "$u"], ["get", "$u", "name"], ["flush"], ["dump"]
+],
+"references of users": [
+  ["new", "u", "CMS\\CmsUser", {"username": "jon", "name": "Jon", "status": "dev"}],
+  ["new", "a", "CMS\\CmsAddress", {"city": "Bonn", "zip": "123", "country": "de"}],
+  ["call", "$u", "setAddress", "$a"],
+  ["new", "g1", "CMS\\CmsGroup", {"id": "/functional/g1", "name": "one"}], ["new", "g2", "CMS\\CmsGroup", {"id": "/functional/g2", "name": "two"}],
+  ["call", "$u", "addGroup", "$g1"], ["call", "$u", "addGroup", "$g2"],
+  ["persist", "$g1"], ["persist", "$g2"], ["persist", "$u"], ["flush"], ["dump"], ["clear"],
+  ["find", "v", "CMS\\CmsUser", "/functional/jon"], ["get", "$v", "address"], ["let", "w", "$v", "address"], ["get", "$w", "city"], ["get", "$w", "uuid"],
+  ["get", "$v", "groups"], ["let", "gs", "$v", "groups"], ["call", "$gs", "count"], ["call", "$gs", "first"], ["call", "$gs", "removeElement", "$g1"],
+  ["call", "$gs", "isDirty"], ["call", "$gs", "clear"], ["call", "$gs", "isDirty"], ["flush"], ["dump"],
+  ["referrers", "$w"], ["referrers", "$w", "weak"], ["referrers", "$w", "hard"], ["referrers", "$w", "weak", "address"],
+  ["remove", "$w"], ["flush"], ["clear"], ["find", "x", "CMS\\CmsUser", "/functional/jon"], ["get", "$x", "address"]
+],
+"kinds of references": [
+  ["new", "r", "References\\RefRefTestObj", {"id": "/functional/target", "name": "target"}],
+  ["new", "h", "References\\HardRefTestObj", {"id": "/functional/hard", "reference": "$r"}],
+  ["new", "w", "References\\WeakRefTestObj", {"id": "/functional/weak", "reference": "$r"}],
+  ["new", "p", "References\\RefTestObjByPath", {"id": "/functional/path", "reference": "$r"}],
+  ["persist", "$h"], ["persist", "$w"], ["persist", "$p"], ["flush"], ["dump"],
+  ["referrers", "$r"], ["referrers", "$r", "hard"], ["referrers", "$r", "weak", "reference"],
+  ["remove", "$r"], ["flush"]
+],
+"wrong references": [
+  ["new", "u", "CMS\\CmsUser", {"username": "jon"}], ["new", "i", "CMS\\CmsAuditItem", {"id": "/functional/i", "message": "x"}],
+  ["set", "$u", "address", "$i"], ["persist", "$u"], ["flush"]
+],
+"a text as a reference": [
+  ["new", "u", "CMS\\CmsUser", {"username": "jon", "address": "text"}], ["persist", "$u"], ["flush"]
+],
+"texts as many references": [
+  ["new", "m", "References\\RefManyTestObj", {"id": "/functional/m", "references": "text"}], ["persist", "$m"], ["flush"]
+],
+"many references": [
+  ["new", "a", "References\\RefRefTestObj", {"id": "/functional/a", "name": "a"}], ["new", "b", "References\\RefRefTestObj", {"id": "/functional/b", "name": "b"}],
+  ["new", "m", "References\\RefManyTestObj", {"id": "/functional/m", "references": {"@collection": ["$a", "$b"]}}],
+  ["persist", "$m"], ["flush"], ["dump"], ["clear"],
+  ["find", "n", "References\\RefManyTestObj", "/functional/m"], ["let", "c", "$n", "references"], ["call", "$c", "isInitialized"],
+  ["call", "$c", "slice", 0, 1], ["call", "$c", "last"], ["set", "$n", "references", null], ["flush"], ["dump"],
+  ["find", "d", null, "/functional/a"], ["set", "$n", "references", ["$d"]], ["flush"], ["dump"], ["set", "$n", "references", ["$a"]], ["flush"]
+],
+"parents and children": [
+  ["new", "p", "References\\ParentTestObj", {"nodename": "p", "name": "parent"}], ["find", "f", null, "/functional"], ["set", "$p", "parent", "$f"],
+  ["persist", "$p"], ["flush"],
+  ["new", "c", "References\\ParentTestObj", {"nodename": "c", "name": "child", "parent": "$p"}], ["new", "d", "References\\ParentTestObj", {"nodename": "d", "name": "child", "parent": "$p"}],
+  ["persist", "$d"], ["persist", "$c"], ["flush"], ["dump"],
+  ["children", "$p"], ["children", "$p", "c*"], ["children", "$p", ["d"]], ["children", "$f", null, 1],
+  ["reorder", "$p", "c", "d", true], ["flush"], ["dump"],
+  ["reorder", "$p", "c", "d", false], ["flush"], ["children", "$p"],
+  ["move", "$c", "/functional/moved"], ["get", "$c", "id"], ["flush"], ["get", "$c", "id"], ["get", "$c", "nodename"], ["get", "$c", "parent"], ["dump"],
+  ["set", "$d", "nodename", "renamed"], ["flush"], ["get", "$d", "id"],
+  ["set", "$d", "parent", "$c"], ["flush"], ["get", "$d", "id"], ["dump"],
+  ["move", "$c", "/functional/none/x"], ["flush"]
+],
+"nodenames": [
+  ["new", "p", "References\\ParentTestObj", {"nodename": "with/slash", "name": "x"}], ["find", "f", null, "/functional"], ["set", "$p", "parent", "$f"], ["persist", "$p"], ["flush"],
+  ["new", "q", "References\\ParentTestObj", {"nodename": null, "name": "x", "parent": "$f"}], ["persist", "$q"],
+  ["new", "r", "References\\ParentTestObj", {"nodename": "x", "name": "x"}], ["persist", "$r"]
+],
+"reorder errors": [
+  ["find", "f", null, "/functional"], ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "a"}], ["new", "b", "CMS\\CmsAuditItem", {"id": "/functional/b", "message": "b"}],
+  ["persist", "$a"], ["persist", "$b"], ["flush"], ["reorder", "$f", "b", "a", true], ["flush"], ["children", "$f"],
+  ["reorder", "$f", "a", "none", true], ["flush"], ["reorder", "$f", "none", "a", true], ["flush"]
+],
+"leaf and child classes": [
+  ["new", "f", "CMS\\CmsBlogFolder", {"id": "/functional/folder"}], ["persist", "$f"], ["flush"],
+  ["new", "p", "CMS\\CmsBlogPost", {"name": "post", "parent": "$f"}], ["persist", "$p"], ["flush"],
+  ["new", "q", "CMS\\CmsBlogPost", {"name": "sub", "parent": "$p"}], ["persist", "$q"], ["flush"], ["dump"]
+],
+"invalid child": [
+  ["new", "f", "CMS\\CmsBlogFolder", {"id": "/functional/folder"}], ["persist", "$f"], ["flush"],
+  ["new", "i", "CMS\\CmsBlogInvalidChild", {"name": "bad", "parent": "$f"}], ["persist", "$i"], ["flush"]
+],
+"uuids": [
+  ["new", "a", "References\\UuidTestObj", {"id": "/functional/a"}], ["persist", "$a"], ["get", "$a", "uuid1"], ["flush"], ["get", "$a", "uuid1"], ["dump"],
+  ["new", "b", "References\\UuidTestObj", {"id": "/functional/b", "uuid1": "00000000-0000-4000-8000-000000000077"}], ["persist", "$b"], ["flush"], ["clear"],
+  ["find", "c", null, "00000000-0000-4000-8000-000000000077"],
+  ["set", "$c", "uuid1", "00000000-0000-4000-8000-000000000099"], ["flush"]
+],
+"a wrong uuid": [
+  ["new", "d", "References\\UuidTestObj", {"id": "/functional/d", "uuid1": "bad"}], ["persist", "$d"], ["flush"]
+],
+"attribute translations": [
+  ["chooser", {"en": ["fr"], "fr": ["en"], "de": ["en", "fr"]}, "en"],
+  ["new", "a", "Translation\\Article", {"id": "/functional/a", "author": "John", "topic": "Some topic", "text": "Lorem", "publishDate": {"@date": "2011-02-03 04:05:06"}, "assoc": {"one": "1", "two": null}, "customPropertyName": "custom"}],
+  ["isDocumentTranslatable", "$a"], ["persist", "$a"], ["flush"], ["dump"],
+  ["set", "$a", "topic", "Un sujet"], ["set", "$a", "text", "Texte"], ["bindTranslation", "$a", "fr"], ["locales", "$a"], ["flush"], ["get", "$a", "locale"], ["dump"],
+  ["locales", "$a"], ["locales", "$a", true], ["clear"],
+  ["find", "b", "Translation\\Article", "/functional/a"], ["get", "$b", "topic"], ["get", "$b", "locale"], ["get", "$b", "assoc"], ["get", "$b", "publishDate"],
+  ["findTranslation", "c", "Translation\\Article", "/functional/a", "fr"], ["get", "$c", "topic"], ["get", "$c", "locale"], ["get", "$c", "assoc"],
+  ["findTranslation", "d", "Translation\\Article", "/functional/a", "de"], ["get", "$d", "topic"], ["get", "$d", "locale"],
+  ["findTranslation", "e", "Translation\\Article", "/functional/a", "de", false], ["findTranslation", "e", "Translation\\Article", "/functional/a", "xx"],
+  ["removeTranslation", "$d", "fr"], ["flush"], ["dump"], ["locales", "$d"], ["removeTranslation", "$d", "fr"], ["removeTranslation", "$d", "en"]
+],
+"child translations": [
+  ["chooser", {"en": ["fr"], "fr": ["en"]}, "en"],
+  ["new", "a", "Translation\\ChildTranslationArticle", {"id": "/functional/a", "author": "John", "topic": "Some topic", "text": "Lorem"}],
+  ["persist", "$a"], ["flush"], ["set", "$a", "topic", "Un sujet"], ["bindTranslation", "$a", "fr"], ["flush"], ["dump"], ["clear"],
+  ["findTranslation", "c", "Translation\\ChildTranslationArticle", "/functional/a", "fr"], ["get", "$c", "topic"], ["children", "$c"],
+  ["removeTranslation", "$c", "fr"], ["flush"], ["dump"], ["remove", "$c"], ["flush"], ["dump"]
+],
+"translation errors": [
+  ["new", "i", "CMS\\CmsAuditItem", {"id": "/functional/i", "message": "x"}], ["isDocumentTranslatable", "$i"], ["persist", "$i"], ["bindTranslation", "$i", "en"], ["locales", "$i"],
+  ["findTranslation", "x", "CMS\\CmsAuditItem", "/functional/i", "en"],
+  ["new", "a", "Translation\\Article", {"id": "/functional/a", "topic": "t", "text": "x"}], ["persist", "$a"], ["flush"]
+],
+"translations without all fields": [
+  ["chooser", {"en": []}, "en"], ["new", "a", "Translation\\Article", {"id": "/functional/a", "topic": "t"}], ["persist", "$a"], ["flush"], ["dump"]
+],
+"an unknown locale": [
+  ["chooser", {"en": []}, "en"],
+  ["new", "b", "Translation\\Article", {"id": "/functional/b", "topic": "t", "text": "x"}], ["bindTranslation", "$b", "en"], ["persist", "$b"], ["bindTranslation", "$b", "xx"], ["flush"]
+],
+"find": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1", "username": "x"}], ["new", "b", "CMS\\CmsAuditItem", {"id": "/functional/b", "message": "2", "username": "x"}], ["new", "u", "CMS\\CmsUser", {"username": "jon"}],
+  ["persist", "$a"], ["persist", "$b"], ["persist", "$u"], ["flush"], ["clear"],
+  ["find", "g", null, "/functional"], ["find", "x", "CMS\\CmsUser", "/functional/a"], ["find", "y", null, "/functional/a"], ["find", "z", null, "functional/b"], ["find", "z", null, "/none"],
+  ["repository", "CMS\\CmsAuditItem", "findAll"], ["repository", "CMS\\CmsAuditItem", "findBy", {"username": "x"}, {"message": "desc"}],
+  ["repository", "CMS\\CmsAuditItem", "findBy", {"username": "x"}, {"message": "ASC"}, 1, 1], ["repository", "CMS\\CmsAuditItem", "findBy", {"message": ["1", "2"]}],
+  ["repository", "CMS\\CmsAuditItem", "findBy", {"username": "x"}, {"message": "sideways"}], ["repository", "CMS\\CmsAuditItem", "findOneBy", {"message": "2"}], ["repository", "CMS\\CmsAuditItem", "findOneBy", {"message": "3"}],
+  ["repository", "CMS\\CmsAuditItem", "findBy", {"nothing": "3"}],
+  ["repository", "CMS\\CmsAuditItem", "findMany", ["/functional/b", "/functional/none", "/functional/a"]], ["repository", "CMS\\CmsUser", "findMany", ["/functional/a", "/functional/jon"]],
+  ["repository", "CMS\\CmsAuditItem", "getClassName"]
+],
+"proxies": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["persist", "$a"], ["flush"], ["clear"],
+  ["reference", "p", "CMS\\CmsAuditItem", "/functional/a"], ["contains", "$p"], ["get", "$p", "message"], ["set", "$p", "message", "2"], ["flush"], ["dump"],
+  ["reference", "q", "CMS\\CmsAuditItem", "/functional/none"], ["get", "$q", "message"], ["initializeObject", "$q"]
+],
+"texts of queries": [
+  ["escape", "a \"quoted\" -text (with) 'marks' *?~^:!"], ["quote", "it's", 1], ["quote", "plain", 1], ["quote", 5, 3], ["quote", true, 6]
+],
+"queries": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "alpha", "username": "x"}], ["new", "b", "CMS\\CmsAuditItem", {"id": "/functional/b", "message": "beta", "username": "y"}],
+  ["new", "c", "CMS\\CmsAuditItem", {"id": "/functional/a/c", "message": "gamma"}], ["new", "u", "CMS\\CmsUser", {"username": "jon", "name": "Jon"}],
+  ["persist", "$a"], ["flush"], ["persist", "$b"], ["persist", "$c"], ["persist", "$u"], ["flush"],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "a.message"], ["literal", "alpha"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["neq"], ["field", "a.message"], ["literal", "alpha"], ["end"], ["end"], ["orderBy"], ["desc"], ["field", "a.message"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["orX"], ["eq"], ["field", "a.message"], ["literal", "alpha"], ["end"], ["like"], ["field", "a.message"], ["literal", "g%"], ["end"], ["end"], ["end"], ["andWhere"], ["fieldIsset", "a.username"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["not"], ["fieldIsset", "a.username"], ["end"], ["end"], ["orWhere"], ["gt"], ["field", "a.username"], ["literal", "x"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["child", "/functional", "a"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["descendant", "/functional/a", "a"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["same", "/functional/b", "a"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["localName", "a"], ["literal", "b"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["name", "a"], ["literal", "b"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsUser", "u"], ["select"], ["field", "u.name"], ["field", "u.username"], ["end"], ["where"], ["eq"], ["field", "u.name"], ["literal", "it's"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "b.message"], ["literal", "alpha"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "a.none"], ["literal", "alpha"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "a.message"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "a.message"], ["field", "a.message"]]],
+  ["query", [["fromDocument", "%CMS\\CmsAuditItem", "a"], ["where"], ["eq"], ["field", "message"]]],
+  ["query", [["fromDocument", "%CMS\\Unknown", "a"]]],
+  ["query", [["where"], ["fieldIsset", "a.message"], ["end"]]]
+],
+"queries of translations": [
+  ["chooser", {"en": ["fr"], "fr": ["en"]}, "en"],
+  ["new", "a", "Translation\\Article", {"id": "/functional/a", "topic": "Topic", "text": "Lorem"}], ["persist", "$a"], ["flush"],
+  ["new", "c", "Translation\\ChildTranslationArticle", {"id": "/functional/c", "topic": "Topic", "text": "Lorem"}], ["persist", "$c"], ["flush"],
+  ["query", [["fromDocument", "%Translation\\Article", "a"], ["where"], ["eq"], ["field", "a.topic"], ["literal", "Topic"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%Translation\\Article", "a"], ["where"], ["eq"], ["field", "a.author"], ["literal", "x"], ["end"], ["end"], ["orderBy"], ["asc"], ["field", "a.topic"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%Translation\\ChildTranslationArticle", "a"], ["where"], ["eq"], ["field", "a.topic"], ["literal", "Topic"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%Translation\\Article", "a"], ["where"], ["eq"], ["field", "a.nodename"], ["literal", "a"], ["end"], ["end"]]],
+  ["query", [["fromDocument", "%Translation\\Article", "a"], ["where"], ["eq"], ["field", "a.children"], ["literal", "a"], ["end"], ["end"]]]
+],
+"removal of a tree": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["persist", "$a"], ["flush"], ["new", "b", "CMS\\CmsAuditItem", {"id": "/functional/a/b", "message": "2"}], ["persist", "$b"], ["flush"],
+  ["remove", "$a"], ["flush"], ["contains", "$b"], ["state", "$b"], ["dump"], ["persist", "$a"], ["flush"], ["dump"],
+  ["remove", "$a"], ["persist", "$a"], ["flush"], ["dump"]
+],
+"a closed manager": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["close"], ["persist", "$a"], ["flush"], ["find", "b", null, "/functional"]
+],
+"commands": [
+  ["new", "a", "CMS\\CmsAuditItem", {"id": "/functional/a", "message": "1"}], ["persist", "$a"], ["flush"], ["clear"],
+  ["command", "doctrine:phpcr:document:migrate-class", {"classname": "%CMS\\CmsAuditItem", "new-classname": "%CMS\\CmsGroup", "--no-interaction": true}], ["dump"],
+  ["command", "doctrine:phpcr:document:migrate-class", {"classname": "%CMS\\Missing", "new-classname": "%CMS\\CmsGroup", "--no-interaction": true}],
+  ["command", "doctrine:phpcr:document:migrate-class", {"classname": "%CMS\\CmsGroup", "new-classname": "%CMS\\Missing", "--no-interaction": true}],
+  ["command", "doctrine:phpcr:register-system-node-types", {}], ["command", "doctrine:phpcr:mapping:info", {}],
+  ["command", "doctrine:phpcr:document:convert-translation", {"classname": "%Translation\\Article"}],
+  ["command", "doctrine:phpcr:document:convert-translation", {"classname": "%Translation\\Article", "--force": true, "--previous-strategy": "child"}]
+]
+}

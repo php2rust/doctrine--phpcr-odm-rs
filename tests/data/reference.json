@@ -1,0 +1,1391 @@
+{
+    "nodes": {
+        "ConstraintAndx": {
+            "nodeType": "constraint",
+            "parent": "ConstraintFactory",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Contraint which evaluates to true when\nall its child constraints evaluate to true.\n\nIf only a single constraint is appended, the appended\nconstraint will behave as if it were not preceded by\nthe ConstraintAndX.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "ConstraintChild": {
+            "nodeType": "constraint",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Constraint evaluates to true if aliased node is a child of\nthe given parent path for the given alias.",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "ConstraintComparison": {
+            "nodeType": "constraint",
+            "parent": "OperandFactory",
+            "inheritedMethods": {
+                "parameter": "OperandFactory",
+                "literal": "OperandFactory",
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "Constraint which evaluates to true if the dynamic child\noperand and the static child operand evaluate to true when operated\nupon by the given operator.\n\nThe ConstraintFactory will specify the corresponding operator\nfor each of \"eq\", \"gte\", \"gt\", \"lte\", \"lt\", \"like\", etc.\n\nA dynamic operand is an operand whose value is derived from the\npersisted object set.\n\nA static operand is a non-changing value, either a literal or a bound\nproperty.\n\nComparisons can only be made one dynamic and one static operand. When\ncomparing the values between joined tables you will need to use\nthe JoinConditionFactory.",
+            "fMeths": [],
+            "cardMap": {
+                "operand_dynamic": [
+                    "1",
+                    "1"
+                ],
+                "operand_static": [
+                    "1",
+                    "1"
+                ]
+            },
+            "isLeaf": false
+        },
+        "ConstraintDescendant": {
+            "nodeType": "constraint",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Constraint which evaluates to true when the aliased document\npath is a descendant of the specified ancestor path.",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "ConstraintFactory": {
+            "nodeType": "constraint_factory",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "This factory node provides both leaf and factory nodes all of which\nreturn nodes of type \"constraint\".",
+            "fMeths": {
+                "andX": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintAndx",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintAndx",
+                    "doc": "And composite constraint::.\n\n<code>\n$qb->where()\n  ->andX()\n    ->fieldIsset('f.foo')\n    ->gt()->field('f.max')->literal(40)->end()\n  ->end()\n->end();\n</code>\n\nThe andX node allows you to add 1, 2 or many operand nodes. When\none operand is added the \"and\" is removed, when more than one\nis added the \"and\" operands are nested::\n\n<code>\n// when adding only a single operand,\n$qb->where()->andX()->eq()->field('f.foo')->literal('bar');\n// is equivilent to:\n$qb->where()->eq()->field('f.foo')->literal('bar');\n\n\n// when adding more than one,\n$qb->where()\n  ->andX()\n    ->fieldIsset('f.foo')\n    ->gt()->field('f.max')->literal(40)->end()\n    ->eq()->field('f.zar')->literal('bar')->end()\n  ->end()\n->end();\n\n// is equivilent to:\n$qb->where()\n  ->andX()\n    ->fieldIsset('f.foo')\n    ->andX()\n      ->gt()->field('f.max')->literal(40)->end()\n      ->eq()->field('f.zar')->litreal('bar')->end()\n    ->end()\n  ->end()\n->end();\n</code>"
+                },
+                "orX": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintOrx",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintOrx",
+                    "doc": "Or composite constraint::.\n\n<code>\n$qb->where()\n  ->orX()\n    ->fieldIsset('sel_1.prop_1')\n    ->fieldIsset('sel_1.prop_2')\n  ->end()\n->end();\n</code>\n\nAs with \"andX\", \"orX\" allows one to many operands."
+                },
+                "fieldIsset": {
+                    "args": {
+                        "field": {
+                            "type": "string",
+                            "doc": "- Field to check"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintFieldIsset",
+                    "doc": "Field existance constraint::.\n\n<code>\n$qb->where()->fieldIsset('sel_1.prop_1')->end();\n</code>"
+                },
+                "fullTextSearch": {
+                    "args": {
+                        "field": {
+                            "type": "string",
+                            "doc": "- Name of field to check, including alias name"
+                        },
+                        "fullTextSearchExpression": {
+                            "type": "string",
+                            "doc": "- Search expression"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintFullTextSearch",
+                    "doc": "Full text search constraint::.\n\n<code>\n$qb->where()->fullTextSearch('sel_1.prop_1', 'search_expression')->end();\n</code>"
+                },
+                "same": {
+                    "args": {
+                        "path": {
+                            "type": "string",
+                            "doc": "- Path to reference document"
+                        },
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintSame",
+                    "doc": "Same document constraint::.\n\n<code>\n$qb->where()->same('/path/to/doc', 'sel_1')->end();\n</code>\n\nRelates to PHPCR QOM SameNodeInterface."
+                },
+                "descendant": {
+                    "args": {
+                        "ancestorPath": {
+                            "type": "string",
+                            "doc": "- Select descendants of this path"
+                        },
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintDescendant",
+                    "doc": "Descendant document constraint::.\n\n<code>\n  $qb->where()->descendant('/ancestor/path', 'sel_1')->end();\n</code>\n\nRelates to PHPCR QOM DescendantNodeInterface"
+                },
+                "child": {
+                    "args": {
+                        "parentPath": {
+                            "type": "string",
+                            "doc": "- Select children of this path"
+                        },
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintChild",
+                    "doc": "Select children of the aliased document at the given path::.\n\n<code>\n$qb->where()->child('/parent/path', 'sel_1')->end();\n</code>\n\nRelates to PHPCR QOM ChildNodeInterface."
+                },
+                "not": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintNot",
+                    "doc": "Inverts the truth of the given appended constraint."
+                },
+                "eq": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Equality comparison constraint::.\n\n<code>\n$qb->where()\n  ->eq()\n    ->field('sel_1.foobar')\n    ->literal('var_1')\n  ->end();\n</code>"
+                },
+                "neq": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Inequality comparison constraint::.\n\n<code>\n$qb->where()\n  ->neq()\n    ->field('sel_1.foobar')\n    ->literal('var_1')\n  ->end();\n</code>"
+                },
+                "lt": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Less than comparison constraint::.\n\n<code>\n$qb->where()\n  ->lt()\n    ->field('sel_1.foobar')\n    ->literal(5)\n  ->end();\n</code>"
+                },
+                "lte": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Less than or equal to comparison constraint::.\n\n<code>\n$qb->where()\n  ->lte()\n    ->field('sel_1.foobar')\n    ->literal(5)\n  ->end();\n</code>"
+                },
+                "gt": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Greater than comparison constraint::.\n\n<code>\n$qb->where()\n  ->gt()\n    ->field('sel_1.foobar')\n    ->literal(5)\n  ->end();\n</code>"
+                },
+                "gte": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Greater than or equal to comparison constraint::.\n\n<code>\n$qb->where()\n  ->gte()\n    ->field('sel_1.foobar')\n    ->literal(5)\n  ->end();\n</code>"
+                },
+                "like": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison",
+                    "rNodeType": "constraint",
+                    "fType": "ConstraintComparison",
+                    "doc": "Like comparison constraint.\n\nUse \"%\" as wildcards::\n\n<code>\n$qb->where()\n  ->like()\n    ->field('sel_1.foobar')\n    ->literal('foo%')\n  ->end();\n</code>\n\nThe above example will match \"foo\" and \"foobar\" but not \"barfoo\"."
+                }
+            },
+            "cardMap": {
+                "constraint": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "ConstraintFieldIsset": {
+            "nodeType": "constraint",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Constraint which evaluates to true if the specified field on\nthe aliased document isset, or alternatively speaking, is not-null.\n\nThis constraint is equivalent to PHPCR PropertyExistenceInterface QOM\ninterface, which checks to see if a property actually exists.\n\nThe PHPCR-ODM will remove properties at the PHPCR level when they\nare null, so the PHPCR concept \"property exists\" translates to \"not null\"\nwhen we are in the PHPCR-ODM level.",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "ConstraintFullTextSearch": {
+            "nodeType": "constraint",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Constraint the evaluates to true if the named field on the\naliased document evaluates to true against the given full text\nsearch expression.\n\nSee: http://docs.jboss.org/jbossdna/0.7/manuals/reference/html/jcr-query-and-search.html#fulltext-search-query-language",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "ConstraintNot": {
+            "nodeType": "constraint",
+            "parent": "ConstraintFactory",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Constraint which evaluates to the opposite truth of its child\noperand.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "ConstraintOrx": {
+            "nodeType": "constraint",
+            "parent": "ConstraintFactory",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Constraint which evaluates to true if any one of its children\nevaluates to true.\n\nLike the ConstraintAndx constraint a single child will act as if\nit were not preceded with a ConstraintOrx.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "ConstraintSame": {
+            "nodeType": "constraint",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Constraint which evaluates to true if the aliased document is\nreachable by the specified path.",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "Field": {
+            "nodeType": "property",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "From": {
+            "nodeType": "from",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "The From node specifies the document source (or sources in the\ncase of a join).",
+            "fMeths": [],
+            "cardMap": {
+                "source": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandDynamicFactory": {
+            "nodeType": "operand_dynamic_factory",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Factory node for dynamic operands.",
+            "fMeths": {
+                "fullTextSearchScore": {
+                    "args": {
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicFullTextSearchScore",
+                    "doc": "Represents the aliased documents rank by relevance to the full text\nsearch expression given by the \"fullTextSearch\" constraint::.\n\n<code>\n$qb->where()\n  ->gt()\n    ->fullTextSearchScore('sel_1')\n    ->literal(50)\n  ->end()\n->end();\n\n$qb->orderBy()\n  ->asc()->fullTextSearchScore('sel_1')\n->end();\n</code>\n\nSee also: http://www.day.com/specs/jcr/2.0/6_Query.html#FullTextSearchScore"
+                },
+                "length": {
+                    "args": {
+                        "field": {
+                            "type": "string",
+                            "doc": "- Name of field to check"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicLength",
+                    "doc": "Length operand resolves to length of aliased document::.\n\n<code>\n$qb->where()\n  ->gt()\n    ->length('alias_1.prop_1')\n    ->literal(50)\n  ->end()\n->end();\n\n$qb->orderBy()->asc()->fullTextSearchScore('sel_1')->end();\n</code>"
+                },
+                "lowerCase": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicLowerCase",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicLowerCase",
+                    "doc": "LowerCase operand evaluates to lower-cased string of child operand::.\n\n<code>\n$qb->where()\n  ->eq()\n    ->lowerCase()->field('sel_1.prop_1')->end()\n    ->literal('lower_case')\n  ->end()\n->end();\n</code>"
+                },
+                "upperCase": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicUpperCase",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicUpperCase",
+                    "doc": "UpperCase operand evaluates to upper-cased string of child operand::.\n\n<code>\n$qb->where()\n  ->eq()\n      ->upperCase()->field('sel_1.prop_1')->end()\n      ->literal('UPPER_CASE')\n  ->end()\n->end();\n</code>"
+                },
+                "localName": {
+                    "args": {
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicLocalName",
+                    "doc": "Document local name evaluates to the local (non namespaced)\nname of the node being compared.\n\nFor example, if a node has the path \"/path/to/foobar\", then \"foobar\"\nis the local node name::\n\n<code>\n$qb->where()\n  ->eq()\n    ->localName('sel_1')\n    ->literal('my_node_name')\n  ->end()\n->end();\n</code>\n\nRelates to PHPCR NodeLocalNameInterface"
+                },
+                "name": {
+                    "args": {
+                        "alias": {
+                            "type": "string",
+                            "doc": "- Name of alias to use"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicName",
+                    "doc": "Evaluates to the namespaced name of the node being compared.\n\nFor example, if a node has the path \"/path/to/bar:foobar\", then\n\"bar:foobar\" is the namespaced node name::\n\n<code>\n$qb->where()\n  ->eq()\n    ->name('sel_1')\n    ->literal('namespace:my_node_name')\n  ->end()\n->end();\n</code>\n\nRelates to PHPCR NodeNameInterface."
+                },
+                "field": {
+                    "args": {
+                        "field": {
+                            "type": "string",
+                            "doc": "name of field to check, including alias name"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory",
+                    "rNodeType": "operand_dynamic",
+                    "fType": "OperandDynamicField",
+                    "doc": "Evaluates to the value of the specified field::.\n\n<code>\n$qb->where()\n  ->eq()\n    ->field('sel_1.prop_name')\n    ->literal('my_field_value')\n  ->end()\n->end();\n</code>"
+                }
+            },
+            "cardMap": {
+                "operand_dynamic": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandDynamicField": {
+            "nodeType": "operand_dynamic",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Operand evaluates to the value of the given field of the\naliased document.",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandDynamicFullTextSearchScore": {
+            "nodeType": "operand_dynamic",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandDynamicLength": {
+            "nodeType": "operand_dynamic",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandDynamicLocalName": {
+            "nodeType": "operand_dynamic",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandDynamicLowerCase": {
+            "nodeType": "operand_dynamic",
+            "parent": "OperandDynamicFactory",
+            "inheritedMethods": {
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "Dynamic operand which evaluates to the lowercased value of the child operand.",
+            "fMeths": [],
+            "cardMap": {
+                "operand_dynamic": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandDynamicName": {
+            "nodeType": "operand_dynamic",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandDynamicUpperCase": {
+            "nodeType": "operand_dynamic",
+            "parent": "OperandDynamicFactory",
+            "inheritedMethods": {
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "Operand which evaluates to the upper case version of its child operand.",
+            "fMeths": [],
+            "cardMap": {
+                "operand_dynamic": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandFactory": {
+            "nodeType": "operand_dynamic_factory",
+            "parent": "OperandDynamicFactory",
+            "inheritedMethods": {
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "Factory node for all operands, both dynamic and static.",
+            "fMeths": {
+                "parameter": {
+                    "args": {
+                        "name": {
+                            "type": "string",
+                            "doc": "The parameter name to resolve"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\AbstractNode",
+                    "rNodeType": "operand_static",
+                    "fType": "OperandStaticParameter",
+                    "doc": "Evaluates to the value of the parameter bound to the given $name.\n\nRelates to PHPCR BindVariableValueInterface::\n\n<code>\n$qb->where()->eq()->field('f.foobar')->parameter('param_1')->end();\n$qb->setParameter('param_1', 'foo');\n</code>"
+                },
+                "literal": {
+                    "args": {
+                        "value": {
+                            "type": "string",
+                            "doc": "Literal value"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\AbstractNode",
+                    "rNodeType": "operand_static",
+                    "fType": "OperandStaticLiteral",
+                    "doc": "Evaluates to the given literal value::.\n\n<code>\n$qb->where()->eq()->field('f.foobar')->literal('Literal Value')->end();\n</code>"
+                }
+            },
+            "cardMap": {
+                "operand_dynamic": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandStaticFactory": {
+            "nodeType": "operand_static_factory",
+            "parent": "OperandFactory",
+            "inheritedMethods": {
+                "parameter": "OperandFactory",
+                "literal": "OperandFactory",
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "Factory node for static operands.\n\nNote that this class is not used by the query builder and\nis only featured here to help with tests.",
+            "fMeths": [],
+            "cardMap": {
+                "operand_static": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "OperandStaticLiteral": {
+            "nodeType": "operand_static",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OperandStaticParameter": {
+            "nodeType": "operand_static",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "OrderBy": {
+            "nodeType": "order_by",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Factory node for order by.\n\nQuery results can be ordered by any dynamic operand\nin either ascending or descending order.",
+            "fMeths": {
+                "asc": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\Ordering",
+                    "rNodeType": "ordering",
+                    "fType": "Ordering",
+                    "doc": "Add ascending ordering::.\n\n<code>\n$qb->orderBy()->asc()->field('sel_1.prop_1')->end();\n</code>"
+                },
+                "desc": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\Ordering",
+                    "rNodeType": "ordering",
+                    "fType": "Ordering",
+                    "doc": "Add descending ordering::.\n\n<code>\n$qb->orderBy()->desc()->field('sel_1.prop_1')->end();\n</code>"
+                }
+            },
+            "cardMap": {
+                "ordering": [
+                    0,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "OrderByAdd": {
+            "nodeType": "order_by",
+            "parent": "OrderBy",
+            "inheritedMethods": {
+                "asc": "OrderBy",
+                "desc": "OrderBy"
+            },
+            "doc": "Node for adding an additional order by.",
+            "fMeths": [],
+            "cardMap": {
+                "ordering": [
+                    0,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "Ordering": {
+            "nodeType": "ordering",
+            "parent": "OperandDynamicFactory",
+            "inheritedMethods": {
+                "fullTextSearchScore": "OperandDynamicFactory",
+                "length": "OperandDynamicFactory",
+                "lowerCase": "OperandDynamicFactory",
+                "upperCase": "OperandDynamicFactory",
+                "localName": "OperandDynamicFactory",
+                "name": "OperandDynamicFactory",
+                "field": "OperandDynamicFactory"
+            },
+            "doc": "",
+            "fMeths": [],
+            "cardMap": {
+                "operand_dynamic": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "QueryBuilder": {
+            "nodeType": "builder",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "The Query Builder root node.\n\nThis is the node which is returned when a query builder is asked for::\n\n<code>\n$dm = // get document manager\n$qb = $dm->createQueryBuilder();\n$qb->fromDocument('Blog\\Post', 'p');\n$qb->where()->eq()->field('p.title')->literal('My Post');\n$docs = $qb->getQuery()->execute();\n</code>\n\nA converter is required to be set if the purpose of the query builder\nis to be fulfilled. The PHPCR converter walks over the query builder node\nhierarchy and converts the object graph the PHPCR QOM object graph.",
+            "fMeths": {
+                "where": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\Where",
+                    "rNodeType": "where",
+                    "fType": "Where",
+                    "doc": "Where factory node is used to specify selection criteria::.\n\n<code>\n$qb->where()\n  ->eq()\n    ->field('a.foobar')->literal('bar')->end()\n  ->end()\n->end();\n</code>"
+                },
+                "andWhere": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\WhereAnd",
+                    "rNodeType": "where",
+                    "fType": "WhereAnd",
+                    "doc": "Add additional selection criteria using the AND operator."
+                },
+                "orWhere": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\WhereOr",
+                    "rNodeType": "where",
+                    "fType": "WhereOr",
+                    "doc": "Add additional selection criteria using the OR operator."
+                },
+                "from": {
+                    "args": {
+                        "primaryAlias": {
+                            "type": "string|null",
+                            "doc": "- Alias to use as primary source (optional for single sources)"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\From",
+                    "rNodeType": "from",
+                    "fType": "From",
+                    "doc": "Set the from source for the query::.\n\n<code>\n$qb->from()->document('Foobar', 'a');\n\n// or with a join ...\n\n$qb->from('a')->joinInner()\n  ->left()->document('Foobar', 'a')->end()\n  ->right()->document('Barfoo', 'b')->end()\n  ->condition()->equi('a.prop_1', 'b.prop_1')->end()\n->end();\n</code>"
+                },
+                "fromDocument": {
+                    "args": {
+                        "documentFqn": {
+                            "type": "string",
+                            "doc": "- Fully qualified class name for document"
+                        },
+                        "primaryAlias": {
+                            "type": "string",
+                            "doc": "- Alias for document source and primary alias when using multiple sources"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\QueryBuilder",
+                    "rNodeType": "from",
+                    "fType": "From",
+                    "doc": "Shortcut for::.\n\n<code>\n$qb->from()\n  ->document('Foobar', 'a')->end()\n->end();\n</code>\n\nWhich becomes::\n\n<code>\n$qb->fromDocument('Foobar', 'a')->end();\n</code>\n\nReplaces any existing from source."
+                },
+                "addJoinLeftOuter": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin",
+                    "rNodeType": "select",
+                    "fType": "Select",
+                    "doc": "Replace the existing source with a left outer join source using the existing\nsource as the left operand::.\n\n<code>\n$qb->fromDocument('Foobar', 'a')\n  ->addJoinLeftOuter()\n    ->right()->document('Barfoo', 'b')->end()\n    ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n  ->end()\n->end();\n</code>\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join."
+                },
+                "addJoinRightOuter": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin",
+                    "rNodeType": "select",
+                    "fType": "Select",
+                    "doc": "Replace the existing source with a right outer join source using the existing\nsource as the left operand::.\n\n<code>\n$qb->fromDocument('Foobar', 'a')\n  ->addJoinRightOuter()\n    ->right()->document('Barfoo', 'b')->end()->end()\n    ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n  ->end()\n->end();\n</code>\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join."
+                },
+                "addJoinInner": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin",
+                    "rNodeType": "select",
+                    "fType": "Select",
+                    "doc": "Replace the existing source with an inner join source using the existing\nsource as the left operand::.\n\n<code>\n$qb->fromDocument('Foobar', 'a')\n  ->addJoinInner()\n    ->right()->document('Barfoo', 'b')->end()\n    ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n  ->end()\n->end();\n</code>\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join."
+                },
+                "select": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\Select",
+                    "rNodeType": "select",
+                    "fType": "Select",
+                    "doc": "Method to add properties for selection to builder tree, replaces any\nexisting select.\n\nNumber of property nodes is unbounded::\n\n<code>\n$qb->select()\n  ->field('a.prop_1')\n  ->field('a.prop_2')\n  ->field('a.prop_3')\n->end();\n</code>"
+                },
+                "addSelect": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SelectAdd",
+                    "rNodeType": "select",
+                    "fType": "SelectAdd",
+                    "doc": "Add additional properties to selection::.\n\n<code>\n$qb->select()\n    ->field('a.prop_1')\n  ->end()\n  ->addSelect()\n    ->field('a.prop_2')\n    ->field('a.prop_3')\n    ->field('a.prop_4')\n  ->end();\n</code>"
+                },
+                "orderBy": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OrderBy",
+                    "rNodeType": "order_by",
+                    "fType": "OrderBy",
+                    "doc": "Add orderings to the builder tree.\n\nNumber of orderings is unbounded::\n\n<code>\n$qb->orderBy()\n  ->asc()->field('a.prop_1')->end()\n  ->desc()->field('a.prop_2')->end()\n->end();\n</code>"
+                },
+                "addOrderBy": {
+                    "args": [],
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\OrderByAdd",
+                    "rNodeType": "order_by",
+                    "fType": "OrderByAdd",
+                    "doc": "Add additional orderings to the builder tree."
+                }
+            },
+            "cardMap": {
+                "select": [
+                    0,
+                    null
+                ],
+                "from": [
+                    1,
+                    1
+                ],
+                "where": [
+                    0,
+                    1
+                ],
+                "order_by": [
+                    0,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "Select": {
+            "nodeType": "select",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Factory node for adding selection fields.",
+            "fMeths": [],
+            "cardMap": {
+                "property": [
+                    0,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "SelectAdd": {
+            "nodeType": "select",
+            "parent": "Select",
+            "inheritedMethods": [],
+            "doc": "Factory node for adding additional selection fields.",
+            "fMeths": [],
+            "cardMap": {
+                "property": [
+                    0,
+                    null
+                ]
+            },
+            "isLeaf": false
+        },
+        "SourceDocument": {
+            "nodeType": "source",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "SourceJoin": {
+            "nodeType": "source",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": {
+                "source_join_condition_factory": [
+                    1,
+                    1
+                ],
+                "source_join_left": [
+                    1,
+                    1
+                ],
+                "source_join_right": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "SourceJoinConditionChildDocument": {
+            "nodeType": "source_join_condition",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "SourceJoinConditionDescendant": {
+            "nodeType": "source_join_condition",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "SourceJoinConditionEqui": {
+            "nodeType": "source_join_condition",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "SourceJoinConditionFactory": {
+            "nodeType": "source_join_condition_factory",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "Factory node for join conditions.",
+            "fMeths": {
+                "descendant": {
+                    "args": {
+                        "descendantAlias": {
+                            "type": "string",
+                            "doc": "- Name of alias for descendant documents"
+                        },
+                        "ancestorAlias": {
+                            "type": "string",
+                            "doc": "- Name of alias to match for ancestor documents"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory",
+                    "rNodeType": "source_join_condition",
+                    "fType": "SourceJoinConditionDescendant",
+                    "doc": "Descendant join condition::.\n\n<code>\n  $qb->from('alias_1')\n    ->joinInner()\n      ->left()->document('Foo/Bar/One', 'alias_1')->end()\n      ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n      ->condition()\n        ->descendant('alias_1', 'alias_2')\n      ->end()\n  ->end();\n</code>"
+                },
+                "equi": {
+                    "args": {
+                        "field1": {
+                            "type": "string",
+                            "doc": "- Field name for first field"
+                        },
+                        "field2": {
+                            "type": "string",
+                            "doc": "- Field name for second field"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory",
+                    "rNodeType": "source_join_condition",
+                    "fType": "SourceJoinConditionEqui",
+                    "doc": "Equi (equality) join condition::.\n\n<code>\n  $qb->from('alias_1')\n    ->joinInner()\n      ->left()->document('Foo/Bar/One', 'alias_1')->end()\n      ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n      ->condition()->equi('alias_1.prop_1', 'alias_2.prop_2')\n    ->end()\n ->end();\n</code>\n\nSee: http://en.wikipedia.org/wiki/Join_%28SQL%29#Equi-join"
+                },
+                "child": {
+                    "args": {
+                        "childAlias": {
+                            "type": "string",
+                            "doc": "- Name of alias for child documents"
+                        },
+                        "parentAlias": {
+                            "type": "string",
+                            "doc": "- Name of alias to match for parent documents"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory",
+                    "rNodeType": "source_join_condition",
+                    "fType": "SourceJoinConditionChildDocument",
+                    "doc": "Child document join condition::.\n\n<code>\n  $qb->from('alias_1')\n    ->joinInner()\n      ->left()->document('Foo/Bar/One', 'alias_1')->end()\n      ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n      ->condition()->child('alias_1', 'alias_2')->end()\n    ->end()\n ->end();\n</code>"
+                },
+                "same": {
+                    "args": {
+                        "alias1": {
+                            "type": "string",
+                            "doc": "- Name of first alias"
+                        },
+                        "alias2": {
+                            "type": "string",
+                            "doc": "- Name of first alias"
+                        },
+                        "alias2Path": {
+                            "type": "string",
+                            "doc": "- Path for documents of second alias"
+                        }
+                    },
+                    "rType": "Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory",
+                    "rNodeType": "source_join_condition",
+                    "fType": "SourceJoinConditionSameDocument",
+                    "doc": "Same document join condition::.\n\n<code>\n  $qb->from('alias_1')\n    ->joinInner()\n      ->left()->document('Foo/Bar/One', 'alias_1')->end()\n      ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n      ->condition()\n        ->same('alias_1', 'alias_2', '/path_to/alias_2/document')\n      ->end()\n    ->end()\n  ->end();\n</code>"
+                }
+            },
+            "cardMap": {
+                "source_join_condition": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "SourceJoinConditionSameDocument": {
+            "nodeType": "source_join_condition",
+            "parent": null,
+            "inheritedMethods": [],
+            "doc": "",
+            "fMeths": [],
+            "cardMap": [],
+            "isLeaf": true
+        },
+        "SourceJoinLeft": {
+            "nodeType": "source_join_left",
+            "parent": "From",
+            "inheritedMethods": {
+                "document": "SourceFactory",
+                "joinInner": "SourceFactory",
+                "joinLeftOuter": "SourceFactory",
+                "joinRightOuter": "SourceFactory"
+            },
+            "doc": "Factory node for \"left\" source in join.",
+            "fMeths": [],
+            "cardMap": {
+                "source": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "SourceJoinRight": {
+            "nodeType": "source_join_right",
+            "parent": "From",
+            "inheritedMethods": {
+                "document": "SourceFactory",
+                "joinInner": "SourceFactory",
+                "joinLeftOuter": "SourceFactory",
+                "joinRightOuter": "SourceFactory"
+            },
+            "doc": "Factory node for \"right\" source in join.",
+            "fMeths": [],
+            "cardMap": {
+                "source": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "Where": {
+            "nodeType": "where",
+            "parent": "ConstraintFactory",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Factory node for where.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "WhereAnd": {
+            "nodeType": "where",
+            "parent": "Where",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Factory node for appending additional \"wheres\" with an AND.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        },
+        "WhereOr": {
+            "nodeType": "where",
+            "parent": "Where",
+            "inheritedMethods": {
+                "andX": "ConstraintFactory",
+                "orX": "ConstraintFactory",
+                "fieldIsset": "ConstraintFactory",
+                "fullTextSearch": "ConstraintFactory",
+                "same": "ConstraintFactory",
+                "descendant": "ConstraintFactory",
+                "child": "ConstraintFactory",
+                "not": "ConstraintFactory",
+                "eq": "ConstraintFactory",
+                "neq": "ConstraintFactory",
+                "lt": "ConstraintFactory",
+                "lte": "ConstraintFactory",
+                "gt": "ConstraintFactory",
+                "gte": "ConstraintFactory",
+                "like": "ConstraintFactory"
+            },
+            "doc": "Factory node for appending additional \"wheres\" with an OR.",
+            "fMeths": [],
+            "cardMap": {
+                "constraint": [
+                    1,
+                    1
+                ]
+            },
+            "isLeaf": false
+        }
+    },
+    "factory_methods": {
+        "AbstractLeafNode": [],
+        "ConstraintAndx": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "ConstraintChild": [],
+        "ConstraintComparison": [
+            "parameter",
+            "literal",
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "ConstraintDescendant": [],
+        "ConstraintFactory": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "ConstraintFieldIsset": [],
+        "ConstraintFullTextSearch": [],
+        "ConstraintNot": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "ConstraintOrx": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "ConstraintSame": [],
+        "Field": [],
+        "From": [
+            "document",
+            "joinInner",
+            "joinLeftOuter",
+            "joinRightOuter"
+        ],
+        "OperandDynamicFactory": [
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "OperandDynamicField": [],
+        "OperandDynamicFullTextSearchScore": [],
+        "OperandDynamicLength": [],
+        "OperandDynamicLocalName": [],
+        "OperandDynamicLowerCase": [
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "OperandDynamicName": [],
+        "OperandDynamicUpperCase": [
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "OperandFactory": [
+            "parameter",
+            "literal",
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "OperandStaticFactory": [
+            "parameter",
+            "literal",
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "OperandStaticLiteral": [],
+        "OperandStaticParameter": [],
+        "OrderBy": [
+            "asc",
+            "desc"
+        ],
+        "OrderByAdd": [
+            "asc",
+            "desc"
+        ],
+        "Ordering": [
+            "fullTextSearchScore",
+            "length",
+            "lowerCase",
+            "upperCase",
+            "localName",
+            "name",
+            "field"
+        ],
+        "QueryBuilder": [
+            "where",
+            "andWhere",
+            "orWhere",
+            "from",
+            "fromDocument",
+            "addJoinLeftOuter",
+            "addJoinRightOuter",
+            "addJoinInner",
+            "select",
+            "addSelect",
+            "orderBy",
+            "addOrderBy"
+        ],
+        "Select": [
+            "field"
+        ],
+        "SelectAdd": [
+            "field"
+        ],
+        "SourceDocument": [],
+        "SourceFactory": [
+            "document",
+            "joinInner",
+            "joinLeftOuter",
+            "joinRightOuter"
+        ],
+        "SourceJoin": [
+            "left",
+            "right",
+            "condition"
+        ],
+        "SourceJoinConditionChildDocument": [],
+        "SourceJoinConditionDescendant": [],
+        "SourceJoinConditionEqui": [],
+        "SourceJoinConditionFactory": [
+            "descendant",
+            "equi",
+            "child",
+            "same"
+        ],
+        "SourceJoinConditionSameDocument": [],
+        "SourceJoinLeft": [
+            "document",
+            "joinInner",
+            "joinLeftOuter",
+            "joinRightOuter"
+        ],
+        "SourceJoinRight": [
+            "document",
+            "joinInner",
+            "joinLeftOuter",
+            "joinRightOuter"
+        ],
+        "Where": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "WhereAnd": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ],
+        "WhereOr": [
+            "andX",
+            "orX",
+            "fieldIsset",
+            "fullTextSearch",
+            "same",
+            "descendant",
+            "child",
+            "not",
+            "eq",
+            "neq",
+            "lt",
+            "lte",
+            "gt",
+            "gte",
+            "like"
+        ]
+    },
+    "reference": "Query Builder Reference\n=======================\n\n.. note::\n\n    This document is generated by the PHPCR-ODM from the API, if you wish to contribute a fix please either\n    create an issue or make a pull request on the phpcr-odm repository.\n\n    All the classes here documented can be found in the namespace: ``Doctrine\\ODM\\PHPCR\\Query\\Builder``\n\n.. Run bin/phpcr-odm doctrine:phpcr:qb:dump-reference to re-generate\nReference\n---------\n\n.. _qbref_node_constraintandx:\n\nNode: ConstraintAndx\n~~~~~~~~~~~~~~~~~~~~\n\nContraint which evaluates to true when\nall its child constraints evaluate to true.\n\nIf only a single constraint is appended, the appended\nconstraint will behave as if it were not preceded by\nthe ConstraintAndX.\n\n**Type**: :ref:`constraint <qbref_type_constraint>`\n\n**Extends**: :ref:`ConstraintFactory <qbref_node_constraintfactory>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..*** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_constraintcomparison:\n\nNode: ConstraintComparison\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nConstraint which evaluates to true if the dynamic child\noperand and the static child operand evaluate to true when operated\nupon by the given operator.\n\nThe ConstraintFactory will specify the corresponding operator\nfor each of \"eq\", \"gte\", \"gt\", \"lte\", \"lt\", \"like\", etc.\n\nA dynamic operand is an operand whose value is derived from the\npersisted object set.\n\nA static operand is a non-changing value, either a literal or a bound\nproperty.\n\nComparisons can only be made one dynamic and one static operand. When\ncomparing the values between joined tables you will need to use\nthe JoinConditionFactory.\n\n**Type**: :ref:`constraint <qbref_type_constraint>`\n\n**Extends**: :ref:`OperandFactory <qbref_node_operandfactory>`\n\n**Inherited methods**: :ref:`parameter <qbref_method_operandfactory_parameter>`, :ref:`literal <qbref_method_operandfactory_literal>`, :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n    * **1..1** :ref:`operand_static <qbref_type_operand_static>`\n\n\n.. _qbref_node_constraintfactory:\n\nNode: ConstraintFactory\n~~~~~~~~~~~~~~~~~~~~~~~\n\nThis factory node provides both leaf and factory nodes all of which\nreturn nodes of type \"constraint\".\n\n**Type**: :ref:`constraint_factory <qbref_type_constraint_factory>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_method_constraintfactory_andx:\n\n->andX\n^^^^^^\n\nAnd composite constraint::.\n\n    $qb->where()\n      ->andX()\n        ->fieldIsset('f.foo')\n        ->gt()->field('f.max')->literal(40)->end()\n      ->end()\n    ->end();\n\n\nThe andX node allows you to add 1, 2 or many operand nodes. When\none operand is added the \"and\" is removed, when more than one\nis added the \"and\" operands are nested::\n\n    // when adding only a single operand,\n    $qb->where()->andX()->eq()->field('f.foo')->literal('bar');\n    // is equivilent to:\n    $qb->where()->eq()->field('f.foo')->literal('bar');\n\n\n    // when adding more than one,\n    $qb->where()\n      ->andX()\n        ->fieldIsset('f.foo')\n        ->gt()->field('f.max')->literal(40)->end()\n        ->eq()->field('f.zar')->literal('bar')->end()\n      ->end()\n    ->end();\n\n    // is equivilent to:\n    $qb->where()\n      ->andX()\n        ->fieldIsset('f.foo')\n        ->andX()\n          ->gt()->field('f.max')->literal(40)->end()\n          ->eq()->field('f.zar')->litreal('bar')->end()\n        ->end()\n      ->end()\n    ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintAndx)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintAndx <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintandx>`\n\n.. _qbref_method_constraintfactory_orx:\n\n->orX\n^^^^^\n\nOr composite constraint::.\n\n    $qb->where()\n      ->orX()\n        ->fieldIsset('sel_1.prop_1')\n        ->fieldIsset('sel_1.prop_2')\n      ->end()\n    ->end();\n\n\nAs with \"andX\", \"orX\" allows one to many operands.\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintOrx)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintOrx <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintorx>`\n\n.. _qbref_method_constraintfactory_fieldisset:\n\n->fieldIsset\n^^^^^^^^^^^^\n\nField existance constraint::.\n\n    $qb->where()->fieldIsset('sel_1.prop_1')->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintFieldIsset)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n**Arguments**:\n\n* **$field**: *string* - Field to check\n\n.. _qbref_method_constraintfactory_fulltextsearch:\n\n->fullTextSearch\n^^^^^^^^^^^^^^^^\n\nFull text search constraint::.\n\n    $qb->where()->fullTextSearch('sel_1.prop_1', 'search_expression')->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintFullTextSearch)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n**Arguments**:\n\n* **$field**: *string* - Name of field to check, including alias name\n* **$fullTextSearchExpression**: *string* - Search expression\n\n.. _qbref_method_constraintfactory_same:\n\n->same\n^^^^^^\n\nSame document constraint::.\n\n    $qb->where()->same('/path/to/doc', 'sel_1')->end();\n\n\nRelates to PHPCR QOM SameNodeInterface.\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintSame)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n**Arguments**:\n\n* **$path**: *string* - Path to reference document\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_constraintfactory_descendant:\n\n->descendant\n^^^^^^^^^^^^\n\nDescendant document constraint::.\n\n      $qb->where()->descendant('/ancestor/path', 'sel_1')->end();\n\n\nRelates to PHPCR QOM DescendantNodeInterface\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintDescendant)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n**Arguments**:\n\n* **$ancestorPath**: *string* - Select descendants of this path\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_constraintfactory_child:\n\n->child\n^^^^^^^\n\nSelect children of the aliased document at the given path::.\n\n    $qb->where()->child('/parent/path', 'sel_1')->end();\n\n\nRelates to PHPCR QOM ChildNodeInterface.\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintChild)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n**Arguments**:\n\n* **$parentPath**: *string* - Select children of this path\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_constraintfactory_not:\n\n->not\n^^^^^\n\nInverts the truth of the given appended constraint.\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintNot)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintfactory>`\n\n.. _qbref_method_constraintfactory_eq:\n\n->eq\n^^^^\n\nEquality comparison constraint::.\n\n    $qb->where()\n      ->eq()\n        ->field('sel_1.foobar')\n        ->literal('var_1')\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_neq:\n\n->neq\n^^^^^\n\nInequality comparison constraint::.\n\n    $qb->where()\n      ->neq()\n        ->field('sel_1.foobar')\n        ->literal('var_1')\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_lt:\n\n->lt\n^^^^\n\nLess than comparison constraint::.\n\n    $qb->where()\n      ->lt()\n        ->field('sel_1.foobar')\n        ->literal(5)\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_lte:\n\n->lte\n^^^^^\n\nLess than or equal to comparison constraint::.\n\n    $qb->where()\n      ->lte()\n        ->field('sel_1.foobar')\n        ->literal(5)\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_gt:\n\n->gt\n^^^^\n\nGreater than comparison constraint::.\n\n    $qb->where()\n      ->gt()\n        ->field('sel_1.foobar')\n        ->literal(5)\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_gte:\n\n->gte\n^^^^^\n\nGreater than or equal to comparison constraint::.\n\n    $qb->where()\n      ->gte()\n        ->field('sel_1.foobar')\n        ->literal(5)\n      ->end();\n\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_method_constraintfactory_like:\n\n->like\n^^^^^^\n\nLike comparison constraint.\n\nUse \"%\" as wildcards::\n\n    $qb->where()\n      ->like()\n        ->field('sel_1.foobar')\n        ->literal('foo%')\n      ->end();\n\n\nThe above example will match \"foo\" and \"foobar\" but not \"barfoo\".\n\n**Adds**: :ref:`constraint <qbref_node_constraint>` (ConstraintComparison)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\ConstraintComparison <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\constraintcomparison>`\n\n.. _qbref_node_constraintnot:\n\nNode: ConstraintNot\n~~~~~~~~~~~~~~~~~~~\n\nConstraint which evaluates to the opposite truth of its child\noperand.\n\n**Type**: :ref:`constraint <qbref_type_constraint>`\n\n**Extends**: :ref:`ConstraintFactory <qbref_node_constraintfactory>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_constraintorx:\n\nNode: ConstraintOrx\n~~~~~~~~~~~~~~~~~~~\n\nConstraint which evaluates to true if any one of its children\nevaluates to true.\n\nLike the ConstraintAndx constraint a single child will act as if\nit were not preceded with a ConstraintOrx.\n\n**Type**: :ref:`constraint <qbref_type_constraint>`\n\n**Extends**: :ref:`ConstraintFactory <qbref_node_constraintfactory>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..*** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_from:\n\nNode: From\n~~~~~~~~~~\n\nThe From node specifies the document source (or sources in the\ncase of a join).\n\n**Type**: :ref:`from <qbref_type_from>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`source <qbref_type_source>`\n\n\n.. _qbref_node_operanddynamicfactory:\n\nNode: OperandDynamicFactory\n~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nFactory node for dynamic operands.\n\n**Type**: :ref:`operand_dynamic_factory <qbref_type_operand_dynamic_factory>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n\n.. _qbref_method_operanddynamicfactory_fulltextsearchscore:\n\n->fullTextSearchScore\n^^^^^^^^^^^^^^^^^^^^^\n\nRepresents the aliased documents rank by relevance to the full text\nsearch expression given by the \"fullTextSearch\" constraint::.\n\n    $qb->where()\n      ->gt()\n        ->fullTextSearchScore('sel_1')\n        ->literal(50)\n      ->end()\n    ->end();\n\n    $qb->orderBy()\n      ->asc()->fullTextSearchScore('sel_1')\n    ->end();\n\n\nSee also: http://www.day.com/specs/jcr/2.0/6_Query.html#FullTextSearchScore\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicFullTextSearchScore)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicfactory>`\n\n**Arguments**:\n\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_operanddynamicfactory_length:\n\n->length\n^^^^^^^^\n\nLength operand resolves to length of aliased document::.\n\n    $qb->where()\n      ->gt()\n        ->length('alias_1.prop_1')\n        ->literal(50)\n      ->end()\n    ->end();\n\n    $qb->orderBy()->asc()->fullTextSearchScore('sel_1')->end();\n\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicLength)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicfactory>`\n\n**Arguments**:\n\n* **$field**: *string* - Name of field to check\n\n.. _qbref_method_operanddynamicfactory_lowercase:\n\n->lowerCase\n^^^^^^^^^^^\n\nLowerCase operand evaluates to lower-cased string of child operand::.\n\n    $qb->where()\n      ->eq()\n        ->lowerCase()->field('sel_1.prop_1')->end()\n        ->literal('lower_case')\n      ->end()\n    ->end();\n\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicLowerCase)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicLowerCase <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamiclowercase>`\n\n.. _qbref_method_operanddynamicfactory_uppercase:\n\n->upperCase\n^^^^^^^^^^^\n\nUpperCase operand evaluates to upper-cased string of child operand::.\n\n    $qb->where()\n      ->eq()\n          ->upperCase()->field('sel_1.prop_1')->end()\n          ->literal('UPPER_CASE')\n      ->end()\n    ->end();\n\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicUpperCase)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicUpperCase <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicuppercase>`\n\n.. _qbref_method_operanddynamicfactory_localname:\n\n->localName\n^^^^^^^^^^^\n\nDocument local name evaluates to the local (non namespaced)\nname of the node being compared.\n\nFor example, if a node has the path \"/path/to/foobar\", then \"foobar\"\nis the local node name::\n\n    $qb->where()\n      ->eq()\n        ->localName('sel_1')\n        ->literal('my_node_name')\n      ->end()\n    ->end();\n\n\nRelates to PHPCR NodeLocalNameInterface\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicLocalName)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicfactory>`\n\n**Arguments**:\n\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_operanddynamicfactory_name:\n\n->name\n^^^^^^\n\nEvaluates to the namespaced name of the node being compared.\n\nFor example, if a node has the path \"/path/to/bar:foobar\", then\n\"bar:foobar\" is the namespaced node name::\n\n    $qb->where()\n      ->eq()\n        ->name('sel_1')\n        ->literal('namespace:my_node_name')\n      ->end()\n    ->end();\n\n\nRelates to PHPCR NodeNameInterface.\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicName)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicfactory>`\n\n**Arguments**:\n\n* **$alias**: *string* - Name of alias to use\n\n.. _qbref_method_operanddynamicfactory_field:\n\n->field\n^^^^^^^\n\nEvaluates to the value of the specified field::.\n\n    $qb->where()\n      ->eq()\n        ->field('sel_1.prop_name')\n        ->literal('my_field_value')\n      ->end()\n    ->end();\n\n\n**Adds**: :ref:`operand_dynamic <qbref_node_operand_dynamic>` (OperandDynamicField)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OperandDynamicFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\operanddynamicfactory>`\n\n**Arguments**:\n\n* **$field**: *string* name of field to check, including alias name\n\n.. _qbref_node_operanddynamiclowercase:\n\nNode: OperandDynamicLowerCase\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nDynamic operand which evaluates to the lowercased value of the child operand.\n\n**Type**: :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n**Extends**: :ref:`OperandDynamicFactory <qbref_node_operanddynamicfactory>`\n\n**Inherited methods**: :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n\n.. _qbref_node_operanddynamicuppercase:\n\nNode: OperandDynamicUpperCase\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nOperand which evaluates to the upper case version of its child operand.\n\n**Type**: :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n**Extends**: :ref:`OperandDynamicFactory <qbref_node_operanddynamicfactory>`\n\n**Inherited methods**: :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n\n.. _qbref_node_operandfactory:\n\nNode: OperandFactory\n~~~~~~~~~~~~~~~~~~~~\n\nFactory node for all operands, both dynamic and static.\n\n**Type**: :ref:`operand_dynamic_factory <qbref_type_operand_dynamic_factory>`\n\n**Extends**: :ref:`OperandDynamicFactory <qbref_node_operanddynamicfactory>`\n\n**Inherited methods**: :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n\n.. _qbref_method_operandfactory_parameter:\n\n->parameter\n^^^^^^^^^^^\n\nEvaluates to the value of the parameter bound to the given $name.\n\nRelates to PHPCR BindVariableValueInterface::\n\n    $qb->where()->eq()->field('f.foobar')->parameter('param_1')->end();\n    $qb->setParameter('param_1', 'foo');\n\n\n**Adds**: :ref:`operand_static <qbref_node_operand_static>` (OperandStaticParameter)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\AbstractNode <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\abstractnode>`\n\n**Arguments**:\n\n* **$name**: *string* The parameter name to resolve\n\n.. _qbref_method_operandfactory_literal:\n\n->literal\n^^^^^^^^^\n\nEvaluates to the given literal value::.\n\n    $qb->where()->eq()->field('f.foobar')->literal('Literal Value')->end();\n\n\n**Adds**: :ref:`operand_static <qbref_node_operand_static>` (OperandStaticLiteral)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\AbstractNode <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\abstractnode>`\n\n**Arguments**:\n\n* **$value**: *string* Literal value\n\n.. _qbref_node_operandstaticfactory:\n\nNode: OperandStaticFactory\n~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nFactory node for static operands.\n\nNote that this class is not used by the query builder and\nis only featured here to help with tests.\n\n**Type**: :ref:`operand_static_factory <qbref_type_operand_static_factory>`\n\n**Extends**: :ref:`OperandFactory <qbref_node_operandfactory>`\n\n**Inherited methods**: :ref:`parameter <qbref_method_operandfactory_parameter>`, :ref:`literal <qbref_method_operandfactory_literal>`, :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_static <qbref_type_operand_static>`\n\n\n.. _qbref_node_orderby:\n\nNode: OrderBy\n~~~~~~~~~~~~~\n\nFactory node for order by.\n\nQuery results can be ordered by any dynamic operand\nin either ascending or descending order.\n\n**Type**: :ref:`order_by <qbref_type_order_by>`\n\n**Child Cardinality**:\n    * **0..*** :ref:`ordering <qbref_type_ordering>`\n\n\n.. _qbref_method_orderby_asc:\n\n->asc\n^^^^^\n\nAdd ascending ordering::.\n\n    $qb->orderBy()->asc()->field('sel_1.prop_1')->end();\n\n\n**Adds**: :ref:`ordering <qbref_node_ordering>` (Ordering)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\Ordering <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\ordering>`\n\n.. _qbref_method_orderby_desc:\n\n->desc\n^^^^^^\n\nAdd descending ordering::.\n\n    $qb->orderBy()->desc()->field('sel_1.prop_1')->end();\n\n\n**Adds**: :ref:`ordering <qbref_node_ordering>` (Ordering)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\Ordering <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\ordering>`\n\n.. _qbref_node_orderbyadd:\n\nNode: OrderByAdd\n~~~~~~~~~~~~~~~~\n\nNode for adding an additional order by.\n\n**Type**: :ref:`order_by <qbref_type_order_by>`\n\n**Extends**: :ref:`OrderBy <qbref_node_orderby>`\n\n**Inherited methods**: :ref:`asc <qbref_method_orderby_asc>`, :ref:`desc <qbref_method_orderby_desc>`\n\n**Child Cardinality**:\n    * **0..*** :ref:`ordering <qbref_type_ordering>`\n\n\n.. _qbref_node_ordering:\n\nNode: Ordering\n~~~~~~~~~~~~~~\n\n**Type**: :ref:`ordering <qbref_type_ordering>`\n\n**Extends**: :ref:`OperandDynamicFactory <qbref_node_operanddynamicfactory>`\n\n**Inherited methods**: :ref:`fullTextSearchScore <qbref_method_operanddynamicfactory_fulltextsearchscore>`, :ref:`length <qbref_method_operanddynamicfactory_length>`, :ref:`lowerCase <qbref_method_operanddynamicfactory_lowercase>`, :ref:`upperCase <qbref_method_operanddynamicfactory_uppercase>`, :ref:`localName <qbref_method_operanddynamicfactory_localname>`, :ref:`name <qbref_method_operanddynamicfactory_name>`, :ref:`field <qbref_method_operanddynamicfactory_field>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`operand_dynamic <qbref_type_operand_dynamic>`\n\n\n.. _qbref_node_querybuilder:\n\nNode: QueryBuilder\n~~~~~~~~~~~~~~~~~~\n\nThe Query Builder root node.\n\nThis is the node which is returned when a query builder is asked for::\n\n    $dm = // get document manager\n    $qb = $dm->createQueryBuilder();\n    $qb->fromDocument('Blog\\Post', 'p');\n    $qb->where()->eq()->field('p.title')->literal('My Post');\n    $docs = $qb->getQuery()->execute();\n\n\nA converter is required to be set if the purpose of the query builder\nis to be fulfilled. The PHPCR converter walks over the query builder node\nhierarchy and converts the object graph the PHPCR QOM object graph.\n\n**Type**: :ref:`builder <qbref_type_builder>`\n\n**Child Cardinality**:\n    * **0..*** :ref:`select <qbref_type_select>`\n    * **1..1** :ref:`from <qbref_type_from>`\n    * **0..1** :ref:`where <qbref_type_where>`\n    * **0..*** :ref:`order_by <qbref_type_order_by>`\n\n\n.. _qbref_method_querybuilder_where:\n\n->where\n^^^^^^^\n\nWhere factory node is used to specify selection criteria::.\n\n    $qb->where()\n      ->eq()\n        ->field('a.foobar')->literal('bar')->end()\n      ->end()\n    ->end();\n\n\n**Adds**: :ref:`where <qbref_node_where>` (Where)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\Where <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\where>`\n\n.. _qbref_method_querybuilder_andwhere:\n\n->andWhere\n^^^^^^^^^^\n\nAdd additional selection criteria using the AND operator.\n\n**Adds**: :ref:`where <qbref_node_where>` (WhereAnd)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\WhereAnd <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\whereand>`\n\n.. _qbref_method_querybuilder_orwhere:\n\n->orWhere\n^^^^^^^^^\n\nAdd additional selection criteria using the OR operator.\n\n**Adds**: :ref:`where <qbref_node_where>` (WhereOr)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\WhereOr <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\whereor>`\n\n.. _qbref_method_querybuilder_from:\n\n->from\n^^^^^^\n\nSet the from source for the query::.\n\n    $qb->from()->document('Foobar', 'a');\n\n    // or with a join ...\n\n    $qb->from('a')->joinInner()\n      ->left()->document('Foobar', 'a')->end()\n      ->right()->document('Barfoo', 'b')->end()\n      ->condition()->equi('a.prop_1', 'b.prop_1')->end()\n    ->end();\n\n\n**Adds**: :ref:`from <qbref_node_from>` (From)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\From <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\from>`\n\n**Arguments**:\n\n* **$primaryAlias**: *string|null* - Alias to use as primary source (optional for single sources)\n\n.. _qbref_method_querybuilder_fromdocument:\n\n->fromDocument\n^^^^^^^^^^^^^^\n\nShortcut for::.\n\n    $qb->from()\n      ->document('Foobar', 'a')->end()\n    ->end();\n\n\nWhich becomes::\n\n    $qb->fromDocument('Foobar', 'a')->end();\n\n\nReplaces any existing from source.\n\n**Adds**: :ref:`from <qbref_node_from>` (From)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\QueryBuilder <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\querybuilder>`\n\n**Arguments**:\n\n* **$documentFqn**: *string* - Fully qualified class name for document\n* **$primaryAlias**: *string* - Alias for document source and primary alias when using multiple sources\n\n.. _qbref_method_querybuilder_addjoinleftouter:\n\n->addJoinLeftOuter\n^^^^^^^^^^^^^^^^^^\n\nReplace the existing source with a left outer join source using the existing\nsource as the left operand::.\n\n    $qb->fromDocument('Foobar', 'a')\n      ->addJoinLeftOuter()\n        ->right()->document('Barfoo', 'b')->end()\n        ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n      ->end()\n    ->end();\n\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join.\n\n**Adds**: :ref:`select <qbref_node_select>` (Select)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoin>`\n\n.. _qbref_method_querybuilder_addjoinrightouter:\n\n->addJoinRightOuter\n^^^^^^^^^^^^^^^^^^^\n\nReplace the existing source with a right outer join source using the existing\nsource as the left operand::.\n\n    $qb->fromDocument('Foobar', 'a')\n      ->addJoinRightOuter()\n        ->right()->document('Barfoo', 'b')->end()->end()\n        ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n      ->end()\n    ->end();\n\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join.\n\n**Adds**: :ref:`select <qbref_node_select>` (Select)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoin>`\n\n.. _qbref_method_querybuilder_addjoininner:\n\n->addJoinInner\n^^^^^^^^^^^^^^\n\nReplace the existing source with an inner join source using the existing\nsource as the left operand::.\n\n    $qb->fromDocument('Foobar', 'a')\n      ->addJoinInner()\n        ->right()->document('Barfoo', 'b')->end()\n        ->condition()->equi('a.prop_1', 'b.prop_2')->end()\n      ->end()\n    ->end();\n\n\nNote that for outer joins to work correctly, documents being joined to must be mapped with\na node type that is unique to the repository workspace, and the ``uniqueNodeType`` property\nmust be set to ``true`` for the document (see :ref:`<_annref_document>`). Otherwise, the join\nwill behave as an inner join.\n\n**Adds**: :ref:`select <qbref_node_select>` (Select)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoin <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoin>`\n\n.. _qbref_method_querybuilder_select:\n\n->select\n^^^^^^^^\n\nMethod to add properties for selection to builder tree, replaces any\nexisting select.\n\nNumber of property nodes is unbounded::\n\n    $qb->select()\n      ->field('a.prop_1')\n      ->field('a.prop_2')\n      ->field('a.prop_3')\n    ->end();\n\n\n**Adds**: :ref:`select <qbref_node_select>` (Select)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\Select <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\select>`\n\n.. _qbref_method_querybuilder_addselect:\n\n->addSelect\n^^^^^^^^^^^\n\nAdd additional properties to selection::.\n\n    $qb->select()\n        ->field('a.prop_1')\n      ->end()\n      ->addSelect()\n        ->field('a.prop_2')\n        ->field('a.prop_3')\n        ->field('a.prop_4')\n      ->end();\n\n\n**Adds**: :ref:`select <qbref_node_select>` (SelectAdd)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SelectAdd <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\selectadd>`\n\n.. _qbref_method_querybuilder_orderby:\n\n->orderBy\n^^^^^^^^^\n\nAdd orderings to the builder tree.\n\nNumber of orderings is unbounded::\n\n    $qb->orderBy()\n      ->asc()->field('a.prop_1')->end()\n      ->desc()->field('a.prop_2')->end()\n    ->end();\n\n\n**Adds**: :ref:`order_by <qbref_node_order_by>` (OrderBy)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OrderBy <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\orderby>`\n\n.. _qbref_method_querybuilder_addorderby:\n\n->addOrderBy\n^^^^^^^^^^^^\n\nAdd additional orderings to the builder tree.\n\n**Adds**: :ref:`order_by <qbref_node_order_by>` (OrderByAdd)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\OrderByAdd <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\orderbyadd>`\n\n.. _qbref_node_select:\n\nNode: Select\n~~~~~~~~~~~~\n\nFactory node for adding selection fields.\n\n**Type**: :ref:`select <qbref_type_select>`\n\n**Child Cardinality**:\n    * **0..*** :ref:`property <qbref_type_property>`\n\n\n.. _qbref_node_selectadd:\n\nNode: SelectAdd\n~~~~~~~~~~~~~~~\n\nFactory node for adding additional selection fields.\n\n**Type**: :ref:`select <qbref_type_select>`\n\n**Extends**: :ref:`Select <qbref_node_select>`\n\n**Child Cardinality**:\n    * **0..*** :ref:`property <qbref_type_property>`\n\n\n.. _qbref_node_sourcejoin:\n\nNode: SourceJoin\n~~~~~~~~~~~~~~~~\n\n**Type**: :ref:`source <qbref_type_source>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`source_join_condition_factory <qbref_type_source_join_condition_factory>`\n    * **1..1** :ref:`source_join_left <qbref_type_source_join_left>`\n    * **1..1** :ref:`source_join_right <qbref_type_source_join_right>`\n\n\n.. _qbref_node_sourcejoinconditionfactory:\n\nNode: SourceJoinConditionFactory\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n\nFactory node for join conditions.\n\n**Type**: :ref:`source_join_condition_factory <qbref_type_source_join_condition_factory>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`source_join_condition <qbref_type_source_join_condition>`\n\n\n.. _qbref_method_sourcejoinconditionfactory_descendant:\n\n->descendant\n^^^^^^^^^^^^\n\nDescendant join condition::.\n\n      $qb->from('alias_1')\n        ->joinInner()\n          ->left()->document('Foo/Bar/One', 'alias_1')->end()\n          ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n          ->condition()\n            ->descendant('alias_1', 'alias_2')\n          ->end()\n      ->end();\n\n\n**Adds**: :ref:`source_join_condition <qbref_node_source_join_condition>` (SourceJoinConditionDescendant)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoinconditionfactory>`\n\n**Arguments**:\n\n* **$descendantAlias**: *string* - Name of alias for descendant documents\n* **$ancestorAlias**: *string* - Name of alias to match for ancestor documents\n\n.. _qbref_method_sourcejoinconditionfactory_equi:\n\n->equi\n^^^^^^\n\nEqui (equality) join condition::.\n\n      $qb->from('alias_1')\n        ->joinInner()\n          ->left()->document('Foo/Bar/One', 'alias_1')->end()\n          ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n          ->condition()->equi('alias_1.prop_1', 'alias_2.prop_2')\n        ->end()\n     ->end();\n\n\nSee: http://en.wikipedia.org/wiki/Join_%28SQL%29#Equi-join\n\n**Adds**: :ref:`source_join_condition <qbref_node_source_join_condition>` (SourceJoinConditionEqui)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoinconditionfactory>`\n\n**Arguments**:\n\n* **$field1**: *string* - Field name for first field\n* **$field2**: *string* - Field name for second field\n\n.. _qbref_method_sourcejoinconditionfactory_child:\n\n->child\n^^^^^^^\n\nChild document join condition::.\n\n      $qb->from('alias_1')\n        ->joinInner()\n          ->left()->document('Foo/Bar/One', 'alias_1')->end()\n          ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n          ->condition()->child('alias_1', 'alias_2')->end()\n        ->end()\n     ->end();\n\n\n**Adds**: :ref:`source_join_condition <qbref_node_source_join_condition>` (SourceJoinConditionChildDocument)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoinconditionfactory>`\n\n**Arguments**:\n\n* **$childAlias**: *string* - Name of alias for child documents\n* **$parentAlias**: *string* - Name of alias to match for parent documents\n\n.. _qbref_method_sourcejoinconditionfactory_same:\n\n->same\n^^^^^^\n\nSame document join condition::.\n\n      $qb->from('alias_1')\n        ->joinInner()\n          ->left()->document('Foo/Bar/One', 'alias_1')->end()\n          ->right()->document('Foo/Bar/Two', 'alias_2')->end()\n          ->condition()\n            ->same('alias_1', 'alias_2', '/path_to/alias_2/document')\n          ->end()\n        ->end()\n      ->end();\n\n\n**Adds**: :ref:`source_join_condition <qbref_node_source_join_condition>` (SourceJoinConditionSameDocument)\n\n**Returns**: :ref:`Doctrine\\ODM\\PHPCR\\Query\\Builder\\SourceJoinConditionFactory <qbref_node_doctrine\\odm\\phpcr\\query\\builder\\sourcejoinconditionfactory>`\n\n**Arguments**:\n\n* **$alias1**: *string* - Name of first alias\n* **$alias2**: *string* - Name of first alias\n* **$alias2Path**: *string* - Path for documents of second alias\n\n.. _qbref_node_sourcejoinleft:\n\nNode: SourceJoinLeft\n~~~~~~~~~~~~~~~~~~~~\n\nFactory node for \"left\" source in join.\n\n**Type**: :ref:`source_join_left <qbref_type_source_join_left>`\n\n**Extends**: :ref:`From <qbref_node_from>`\n\n**Inherited methods**: :ref:`document <qbref_method_sourcefactory_document>`, :ref:`joinInner <qbref_method_sourcefactory_joininner>`, :ref:`joinLeftOuter <qbref_method_sourcefactory_joinleftouter>`, :ref:`joinRightOuter <qbref_method_sourcefactory_joinrightouter>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`source <qbref_type_source>`\n\n\n.. _qbref_node_sourcejoinright:\n\nNode: SourceJoinRight\n~~~~~~~~~~~~~~~~~~~~~\n\nFactory node for \"right\" source in join.\n\n**Type**: :ref:`source_join_right <qbref_type_source_join_right>`\n\n**Extends**: :ref:`From <qbref_node_from>`\n\n**Inherited methods**: :ref:`document <qbref_method_sourcefactory_document>`, :ref:`joinInner <qbref_method_sourcefactory_joininner>`, :ref:`joinLeftOuter <qbref_method_sourcefactory_joinleftouter>`, :ref:`joinRightOuter <qbref_method_sourcefactory_joinrightouter>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`source <qbref_type_source>`\n\n\n.. _qbref_node_where:\n\nNode: Where\n~~~~~~~~~~~\n\nFactory node for where.\n\n**Type**: :ref:`where <qbref_type_where>`\n\n**Extends**: :ref:`ConstraintFactory <qbref_node_constraintfactory>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_whereand:\n\nNode: WhereAnd\n~~~~~~~~~~~~~~\n\nFactory node for appending additional \"wheres\" with an AND.\n\n**Type**: :ref:`where <qbref_type_where>`\n\n**Extends**: :ref:`Where <qbref_node_where>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_whereor:\n\nNode: WhereOr\n~~~~~~~~~~~~~\n\nFactory node for appending additional \"wheres\" with an OR.\n\n**Type**: :ref:`where <qbref_type_where>`\n\n**Extends**: :ref:`Where <qbref_node_where>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n",
+    "reference_and": "Query Builder Reference\n=======================\n\n.. note::\n\n    This document is generated by the PHPCR-ODM from the API, if you wish to contribute a fix please either\n    create an issue or make a pull request on the phpcr-odm repository.\n\n    All the classes here documented can be found in the namespace: ``Doctrine\\ODM\\PHPCR\\Query\\Builder``\n\n.. Run bin/phpcr-odm doctrine:phpcr:qb:dump-reference to re-generate\nReference\n---------\n\n.. _qbref_node_constraintandx:\n\nNode: ConstraintAndx\n~~~~~~~~~~~~~~~~~~~~\n\nContraint which evaluates to true when\nall its child constraints evaluate to true.\n\nIf only a single constraint is appended, the appended\nconstraint will behave as if it were not preceded by\nthe ConstraintAndX.\n\n**Type**: :ref:`constraint <qbref_type_constraint>`\n\n**Extends**: :ref:`ConstraintFactory <qbref_node_constraintfactory>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..*** :ref:`constraint <qbref_type_constraint>`\n\n\n.. _qbref_node_whereand:\n\nNode: WhereAnd\n~~~~~~~~~~~~~~\n\nFactory node for appending additional \"wheres\" with an AND.\n\n**Type**: :ref:`where <qbref_type_where>`\n\n**Extends**: :ref:`Where <qbref_node_where>`\n\n**Inherited methods**: :ref:`andX <qbref_method_constraintfactory_andx>`, :ref:`orX <qbref_method_constraintfactory_orx>`, :ref:`fieldIsset <qbref_method_constraintfactory_fieldisset>`, :ref:`fullTextSearch <qbref_method_constraintfactory_fulltextsearch>`, :ref:`same <qbref_method_constraintfactory_same>`, :ref:`descendant <qbref_method_constraintfactory_descendant>`, :ref:`child <qbref_method_constraintfactory_child>`, :ref:`not <qbref_method_constraintfactory_not>`, :ref:`eq <qbref_method_constraintfactory_eq>`, :ref:`neq <qbref_method_constraintfactory_neq>`, :ref:`lt <qbref_method_constraintfactory_lt>`, :ref:`lte <qbref_method_constraintfactory_lte>`, :ref:`gt <qbref_method_constraintfactory_gt>`, :ref:`gte <qbref_method_constraintfactory_gte>`, :ref:`like <qbref_method_constraintfactory_like>`\n\n**Child Cardinality**:\n    * **1..1** :ref:`constraint <qbref_type_constraint>`\n\n\n"
+}
