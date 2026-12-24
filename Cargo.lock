@@ -1370,6 +1370,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "php2rs-doctrine-dbal"
+version = "0.1.0+4.6.0"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#03f828103add3c58c9f1f28e8e2321281a75d91e"
+dependencies = [
+ "php2rs-compatibility-tools",
+ "php2rs-doctrine-deprecations",
+ "php2rs-php-fig-log",
+ "rusqlite",
+ "sha1",
+ "sha2",
+ "symfony-service-contracts",
+]
+
+[[package]]
 name = "php2rs-doctrine-deprecations"
 version = "0.1.0+1.1.6"
 source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
@@ -1412,13 +1426,13 @@ dependencies = [
  "mockall",
  "php2rs-compatibility-tools",
  "php2rs-doctrine-collections",
+ "php2rs-doctrine-dbal",
  "php2rs-doctrine-event-manager",
  "php2rs-doctrine-persistence",
  "php2rs-jackalope-jackalope",
  "php2rs-jackalope-jackalope-doctrine-dbal",
  "php2rs-phpcr-phpcr",
  "php2rs-phpcr-phpcr-utils",
- "php2rust-doctrine-dbal",
  "php2rust-symfony-console",
  "rstest",
  "serde_json",
@@ -1504,24 +1518,9 @@ dependencies = [
 [[package]]
 name = "php2rust-doctrine-dbal"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#202b420f28ae3b439eb5384438acc4f8f7629324"
+source = "git+https://github.com/php2rust/doctrine--dbal-rs?branch=main#03f828103add3c58c9f1f28e8e2321281a75d91e"
 dependencies = [
- "php2rust-doctrine-deprecations",
- "php2rust-regex",
- "php2rust-value",
- "psr-log",
- "rusqlite",
- "sha1",
- "sha2",
- "symfony-service-contracts",
-]
-
-[[package]]
-name = "php2rust-doctrine-deprecations"
-version = "0.1.0"
-source = "git+https://github.com/php2rust/doctrine--deprecations-rs?branch=main#52a2f7b882f98b55e991d106a16174c81a51c612"
-dependencies = [
- "php2rs-doctrine-deprecations",
+ "php2rs-doctrine-dbal",
 ]
 
 [[package]]

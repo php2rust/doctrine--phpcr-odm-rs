@@ -2,7 +2,7 @@
 //!
 //! The driver is persistence's [`FileDriver`] on [`XmlDriver`] (the two
 //! abstract methods); [`XmlDriver::create`] is the constructor. The files
-//! are read with php2rust-dom, and the tree as `SimpleXML` reads it: the
+//! are read with `php2rs_compatibility_tools::dom`, and the tree as `SimpleXML` reads it: the
 //! elements and attributes without a prefix.
 //!
 //! Upstream compares the text `'false'` with an XML object, which is never

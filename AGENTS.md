@@ -19,7 +19,7 @@ This repository ports doctrine/phpcr-odm to Rust, behaviour for behaviour. Its c
 
 - No PHP source code (php-src) in this repository. The Doctrine source
   and tests (MIT) are the specification. PHP's own behaviour belongs in
-  php2rust-compatibility-tools (php2rust-value), learned from the oracle.
+  php2rs-compatibility-tools (its module `value`), learned from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - No `unsafe`. No
