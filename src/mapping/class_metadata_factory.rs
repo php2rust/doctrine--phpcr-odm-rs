@@ -93,19 +93,14 @@ pub(crate) fn default_factory(
 ///
 /// # Errors
 ///
-/// PHP's `TypeError` for the metadata of another library.
+/// `MappingException::classNotMapped()` for the metadata of another library.
 pub(crate) fn downcast(
     metadata: Arc<dyn PersistenceClassMetadata>,
 ) -> Result<Arc<ClassMetadata>, Thrown> {
+    let class_name = metadata.get_name();
     (metadata as Arc<dyn Any + Send + Sync>)
         .downcast::<ClassMetadata>()
-        .map_err(|_| {
-            Thrown::new(
-                "TypeError",
-                "getClassMetadata(): Return value must be of type Doctrine\\ODM\\PHPCR\\Mapping\\ClassMetadata",
-                0,
-            )
-        })
+        .map_err(|_| MappingException::class_not_mapped(&class_name))
 }
 
 /// `Doctrine\ODM\PHPCR\Mapping\ClassMetadataFactory`.
