@@ -71,7 +71,7 @@ php2rs-phpcr-phpcr = { version = "0.1.0", git = "https://github.com/php2rust/php
 php2rs-phpcr-phpcr-utils = { version = "0.1.0", git = "https://github.com/php2rust/phpcr--phpcr-utils-rs", branch = "main" }
 # symfony/console for the commands (`console` feature), symfony/yaml for the
 # YamlDriver, symfony/mime for PHP's finfo in Document\File.
-symfony-console = { package = "php2rust-symfony-console", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+symfony-console = { package = "php2rs-rustfony-console", version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-mime = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-yaml = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 # The content repository of the tests: Jackalope on SQLite.
