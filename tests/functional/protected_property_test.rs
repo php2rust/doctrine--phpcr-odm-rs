@@ -118,3 +118,14 @@ fn testModificationWithProtectedProperty() -> TestResult {
     assert!(true);
     Ok(())
 }
+
+/// `$document->$name` from outside the class. Upstream: none.
+#[test]
+fn only_public_properties_are_read_from_outside() -> TestResult {
+    let Value::Object(article) = new("Doctrine\\Tests\\Models\\Translation\\Article", &[])? else {
+        panic!("an object");
+    };
+    assert!(article.try_property(b"settings")?.is_none());
+    assert!(article.try_property(b"topic")?.is_some());
+    Ok(())
+}

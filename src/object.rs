@@ -441,6 +441,8 @@ impl PhpObject for DocumentObject {
         &self.class
     }
 
+    /// All initialized properties, also the private ones, which PHP's
+    /// Reflection reads.
     fn properties(&self) -> PhpArray {
         let mut array = PhpArray::new();
         for slot in self.slots.read().ignore_poison().iter() {
@@ -449,6 +451,26 @@ impl PhpObject for DocumentObject {
             }
         }
         array
+    }
+
+    /// `$document->$name` from outside the class: only a public property,
+    /// and a proxy loads first.
+    fn try_property(&self, name: &[u8]) -> Result<Option<Value>, Thrown> {
+        let is_public = |slot: &Slot| {
+            slot.name.as_bytes() == name && matches!(slot.visibility, Visibility::Public)
+        };
+        let Some(slot) = self
+            .slots
+            .read()
+            .ignore_poison()
+            .iter()
+            .find(|s| is_public(s))
+            .cloned()
+        else {
+            return Ok(None);
+        };
+        self.initialize_for(&slot.name)?;
+        Ok(self.get(&slot.name))
     }
 
     /// `serialize($document)`. A class with a `__sleep()` body chooses the
