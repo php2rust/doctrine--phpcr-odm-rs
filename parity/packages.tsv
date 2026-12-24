@@ -1,0 +1,4 @@
+# Upstream packages, checked out at upstream/<package> by
+# scripts/fetch-upstream.sh.
+# package	version	reference	repository
+doctrine/phpcr-odm	3.0.0	db00e550b5e24a3c8290f4e28f618886e797d203	https://github.com/doctrine/phpcr-odm.git
