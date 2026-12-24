@@ -18,11 +18,12 @@ use php2rs_compatibility_tools::value::{
     Key, Object, PhpArray, PhpObject, PhpString, Thrown, Value,
 };
 use php2rs_doctrine_collections::ArrayCollection;
+use php2rs_doctrine_collections::object::{METHODS, MethodCall, key_argument, optional_key, pairs};
 use php2rs_phpcr_phpcr::ExceptionClass;
 use php2rs_phpcr_phpcr::poison::IgnorePoison;
 
 use crate::children_collection::ChildrenCollection;
-use crate::collection_object::{CollectionRef, key_argument, optional_key, pairs};
+use crate::collection_object::CollectionRef;
 use crate::document_manager_interface::{DocumentManagerInterface, upgrade};
 use crate::exception::BadMethodCallException;
 use crate::reference_many_collection::ReferenceManyCollection;
@@ -536,6 +537,33 @@ impl PersistentCollection {
     pub fn to_array(&self) -> Result<PhpArray, Thrown> {
         self.loaded()?.to_array()
     }
+
+    /// `$collection->$name(...$arguments)`: the methods that need not load
+    /// the collection, or that change it, are its own.
+    fn call(&self, call: MethodCall) -> Result<Value, Thrown> {
+        Ok(match call {
+            MethodCall::Add(element) => {
+                self.add(element)?;
+                Value::Null
+            }
+            MethodCall::Clear => {
+                self.clear()?;
+                Value::Null
+            }
+            MethodCall::Contains(element) => Value::Bool(self.contains(&element)?),
+            MethodCall::ContainsKey(key) => Value::Bool(self.contains_key(key)?),
+            MethodCall::Count => Value::Int(i64::try_from(self.count()?).unwrap_or(i64::MAX)),
+            MethodCall::IsEmpty => Value::Bool(self.is_empty()?),
+            MethodCall::Remove(key) => self.remove(key)?,
+            MethodCall::RemoveElement(element) => Value::Bool(self.remove_element(&element)?),
+            MethodCall::Set(key, value) => {
+                self.set(key, value)?;
+                Value::Null
+            }
+            MethodCall::Slice(offset, length) => Value::Array(self.slice(offset, length)?),
+            read => return self.loaded()?.read(|collection| read.apply(collection))?,
+        })
+    }
 }
 
 impl Kind {
@@ -566,6 +594,15 @@ impl PhpObject for PersistentCollection {
             || (self.is_immutable() && referrers_collection::CLASS.eq_ignore_ascii_case(class))
     }
 
+    fn methods(&self) -> Vec<String> {
+        METHODS.map(str::to_owned).into()
+    }
+
+    fn call_method(&self, name: &str, arguments: &[Value]) -> Option<Result<Value, Thrown>> {
+        let call = MethodCall::new(self.class, name, arguments)?;
+        Some(call.and_then(|call| self.call(call)))
+    }
+
     fn php_count(&self) -> Option<Result<i64, Thrown>> {
         Some(
             self.count()
@@ -578,28 +615,31 @@ impl PhpObject for PersistentCollection {
     }
 
     fn offset_get(&self, offset: &Value) -> Option<Result<Value, Thrown>> {
-        Some(key_argument(offset).and_then(|key| self.get(key)))
+        Some(key_argument(self.class, "get", offset).and_then(|key| self.get(key)))
     }
 
     fn offset_exists(&self, offset: &Value) -> Option<Result<bool, Thrown>> {
-        Some(key_argument(offset).and_then(|key| self.loaded()?.contains_key(key)))
+        Some(
+            key_argument(self.class, "containsKey", offset)
+                .and_then(|key| self.loaded()?.contains_key(key)),
+        )
     }
 
     fn offset_set(&self, offset: Option<&Value>, value: Value) -> Option<Result<(), Thrown>> {
-        Some(
-            self.changing("offsetSet")
-                .and_then(|collection| match optional_key(offset)? {
-                    Some(key) => collection.set(key, value),
-                    None => collection.add(value),
-                }),
-        )
+        Some(self.changing("offsetSet").and_then(|collection| {
+            match optional_key(self.class, offset)? {
+                Some(key) => collection.set(key, value),
+                None => collection.add(value),
+            }
+        }))
     }
 
     fn offset_unset(&self, offset: &Value) -> Option<Result<(), Thrown>> {
-        Some(
-            self.changing("offsetUnset")
-                .and_then(|collection| collection.remove(key_argument(offset)?).map(drop)),
-        )
+        Some(self.changing("offsetUnset").and_then(|collection| {
+            collection
+                .remove(key_argument(self.class, "remove", offset)?)
+                .map(drop)
+        }))
     }
 
     fn is_stringable(&self) -> bool {

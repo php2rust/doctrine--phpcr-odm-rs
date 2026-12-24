@@ -783,3 +783,32 @@ fn test_modify_children(t: &Fixture) -> TestResult {
     assert_count(2, parent.read("allChildren")?)?;
     Ok(())
 }
+
+/// The methods as a template or a form calls them. Upstream: none.
+#[test]
+fn call_methods_of_the_collection_by_name() -> TestResult {
+    let t = set_up()?;
+    create_children(&t)?;
+    let parent = t.dm.find(t.r#type, "/functional/parent")?;
+    let Value::Object(children) = parent.read("allChildren")? else {
+        panic!("a collection");
+    };
+    assert!(children.methods().iter().any(|name| name == "isEmpty"));
+    let call = |name: &str, arguments: &[Value]| {
+        children
+            .call_method(name, arguments)
+            .expect("a method of the collection")
+    };
+    assert_equals(4, call("count", &[])?);
+    assert_equals(false, call("isEmpty", &[])?);
+    assert_equals("Child A", call("key", &[])?);
+    let first = call("first", &[])?;
+    assert_equals("Child A", first.read("name")?);
+    assert_equals(true, call("contains", slice::from_ref(&first))?);
+    assert_equals(true, call("removeElement", &[first])?);
+    assert_equals(3, call("count", &[])?);
+    assert!(children.call_method("noMethod", &[]).is_none());
+    let error = call("get", &[Value::Array(PhpArray::new())]).expect_err("a TypeError");
+    assert_eq!("TypeError", error.class);
+    Ok(())
+}
