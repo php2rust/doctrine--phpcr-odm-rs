@@ -1,6 +1,7 @@
 //! Upstream: doctrine/phpcr-odm tests/Doctrine/Tests/ODM/PHPCR/DocumentManagerTest.php
 
-use php2rs_doctrine_phpcr_odm::{Configuration, DocumentManager};
+use php2rs_doctrine_persistence::ObjectManager;
+use php2rs_doctrine_phpcr_odm::{Configuration, DocumentManager, document_manager_of};
 use php2rs_phpcr_phpcr::ItemNotFoundException;
 use php2rs_phpcr_phpcr::exception::ExceptionClass;
 use php2rs_phpcr_phpcr::mocks::{
@@ -49,6 +50,15 @@ fn testNewInstanceFromConfiguration() -> TestResult {
     let dm: Arc<DocumentManager> =
         DocumentManager::create(session, Some(Arc::clone(&config)), None)?;
     assert!(Arc::ptr_eq(&config, &dm.get_configuration()));
+    Ok(())
+}
+
+#[test]
+fn an_object_manager_gives_the_document_manager() -> TestResult {
+    let dm = DocumentManager::create(Arc::new(MockSession::new()), None, None)?;
+    let manager: Arc<dyn ObjectManager> = Arc::clone(&dm) as _;
+    let config = document_manager_of(manager).map(|dm| dm.get_configuration());
+    assert!(config.is_some_and(|config| Arc::ptr_eq(&config, &dm.get_configuration())));
     Ok(())
 }
 

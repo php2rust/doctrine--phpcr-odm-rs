@@ -45,7 +45,7 @@ pub use configuration::{Configuration, UuidGenerator};
 pub use document_class_mapper::DocumentClassMapper;
 pub use document_class_mapper_interface::DocumentClassMapperInterface;
 pub use document_manager::DocumentManager;
-pub use document_manager_interface::{DocumentManagerInterface, Documents};
+pub use document_manager_interface::{DocumentManagerInterface, Documents, document_manager_of};
 pub use document_repository::DocumentRepository;
 pub use immutable_referrers_collection::ImmutableReferrersCollection;
 pub use node_type_registrator::NodeTypeRegistrator;
