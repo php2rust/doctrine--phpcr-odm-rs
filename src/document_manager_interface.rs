@@ -246,6 +246,21 @@ pub trait DocumentManagerInterface: ObjectManager {
     fn get_document_id(&self, document: &Object) -> Result<String, Thrown>;
 }
 
+/// `$manager instanceof DocumentManagerInterface ? $manager : null` for an
+/// `ObjectManager`, such as the one that a data fixture gets.
+///
+/// A decorator of its own type answers with its
+/// [`into_any()`](ObjectManager::into_any).
+pub fn document_manager_of(
+    manager: Arc<dyn ObjectManager>,
+) -> Option<Arc<dyn DocumentManagerInterface>> {
+    manager
+        .into_any()?
+        .downcast::<Arc<dyn DocumentManagerInterface>>()
+        .ok()
+        .map(|dm| *dm)
+}
+
 /// The manager that a part of it refers to.
 ///
 /// # Errors
